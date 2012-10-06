@@ -7,18 +7,18 @@ Representing C++ objects as XML, JSON, CSV, telecom protocol packets, etc, may r
 
 The core purpose of the <b>comma</b> library is to cross this divide in a simple, generic, semantically clear, non-intrusive, and decoupled way.
 
-In the spirit of <a href=http://en.wikipedia.org/wiki/Pareto_principle>Pareto Principle</a>, the <b>comma </b> library serves well 70 per cent of common use cases. The practice shows that the remaining 30 per cent tend to never happen.
+The <b>comma </b> library serves well 70 per cent of common use cases. The practice shows that the remaining 30 per cent tend to never happen.
 
-<b>comma</b> is not intrusive and imposes minimum infrastructural requirements on the code.
+<b>comma</b> is not intrusive and imposes minimum infrastructural coupling if any on the code.
 
 === real time data streams ===
-<b>comma</b> was written to handle heavy streams of data in real time. It makes implementation of communication protocols easy. Often it allows handling third-party data on the fly. Its tool kit of command-line utilities helps to slice and dice offline and real-time data, both structured (e.g. json) and unstructured (e.g. csv).
+<b>comma</b> was written to handle heavy streams of data in real time but also be immediately useful for offline data processing. It makes implementation of communication protocols easy. Often it allows handling third-party data on the fly. Its tool kit of command-line utilities helps to slice and dice offline and real-time data, both structured (e.g. json) and unstructured (e.g. csv).
 
 === misc ===
 Additionally, <b>comma</b> implements various generic concepts that seemed to be missing in other open-source libraries at the time of its implementation.
 
 == library overview ==
-The core concepts of <b>comma</b> are visiting and visitors. Visiting and visitors are fully decoupled. It is easy to write custom visitors.
+The core concepts of <b>comma</b> are visiting and visitors. Visiting and visitors are fully decoupled. It is easy to write custom visitors applied to arbitrary C++ classes.
 
 Libraries implementing the core concepts:
 
