@@ -1,0 +1,110 @@
+== concept ==
+Visiting is traversing members of an object and doing something to each of them.
+
+In <b>comma</b>, visiting:
+* is applied to a single object (as opposed to visiting several object in parallel)
+* supports, although not imposes, key-value semantics where the key may be visitable, too
+* is done depth-first
+* is recursive and therefore may not scale to very deep structure, e.g. arbitrary trees
+
+All the aspects of visiting are decoupled: the visited class, the visitor, and the visiting traits do not need to know about each other: no base classes to derive or alike. Any new visitor will work on a visitable class out of box.
+
+== artifacts ==
+
+In comma/visiting/traits.h, a declaration of traits:
+ template < typename T > traits;
+as well as traits specialization for some basic containers like std::vector or std::map.
+
+In comma/visiting/apply.h the apply() functions, like:
+
+ template < typename V, typename T > void apply( V& visitor, T& visited );
+ template < typename V, typename T > void apply( V& visitor, const T& visited );
+
+See doxygen documentation for more details.
+
+== usage examples ==
+Since the visiting library as such does not implement any concrete functionality, it is better to start with the tutorials for concrete types of visiting (comma-separated values, name-value, etc). Nevertheless:
+
+=== serialization examples ===
+E.g. in foo.h:
+ // an arbitrary structure
+ #include <comma/visiting/traits.h>
+ #include "hello.h"
+ struct foo 
+ {
+     struct hello_type hello;
+     std::string world;
+     int i;
+ }
+ 
+ // the only routine part: define how we visit foo in some header
+ // assume, hello.h contains traits definition for hello_type, same as below
+ namespace comma { namespace visiting {
+ template <> traits< foo >
+ {
+     template < typename K, typename V > void visit( const K& k, foo& f, V& v )
+     {
+         v.apply( "hello", f.hello );
+         v.apply( "world", f.world );
+         v.apply( "i", f.i );
+     }
+ };
+ } }
+Say, in main.cpp:
+ #include <iostream>
+ #include <comma/csv/stream.h>
+ #include <comma/name_value/name_value.h>
+ #include "foo.h"
+ 
+ int main( int, char** )
+ {
+     // load foo from xml
+     foo f = comma::from_xml< foo >( "foo.xml" );
+ 
+     // output to stdout as json
+     comma::to_json( std::cout, f );
+ 
+     // output to stdout as comma-separated values
+     comma::csv::ascii_output_stream< foo > ostream( std::cout );
+     ostream.write( f );
+ }
+foo can be a legacy or third-party class, but once you specialize the visiting traits for foo, no change is required for any of the visitors under the hood of functions from_xml(), to_json(), or ostream.write() to handle an instance of foo.
+
+=== a visitor example ===
+For simplicity's sake, assume that we deal with classes whose leaf members are either fundamental types or strings. The visitor below prints name and value of each leaf of an object.
+ #include <boost/type_traits.hpp>
+ #include <comma/visiting/while.h>
+ 
+ struct print_name_value
+ {
+     // traverse
+     template < typename K, typename T >
+     void apply( const K& name, const T& value )
+     {
+         visiting::do_while<    !boost::is_fundamental< T >::value
+                             && !boost::is_same< T, std::string >::value >::visit( name, value, *this );
+     }
+ 
+     // handle non-leaf elements
+     template < typename K, typename T >
+     void apply_next( const K& name, const T& value ) { comma::visiting::visit( name, value, *this ); }
+        
+     // handle leaf elements
+     template < typename K, typename T >
+     void apply_final( const K& key, char ) { std::cout << key << ": " << value << std::endl; }
+ }
+Usage:
+ #include <comma/visiting/apply.h>
+ #include "foo.h"
+ #include "print_name_value.h"
+ 
+ int main( int, char** )
+ {
+     foo f;
+     f.world = "theatre";
+     f.i = 20;
+     // either:
+     comma::visiting::apply( print_name_value(), f );
+     // or an equivalent form:
+     comma::visiting::apply( print_name_value() ).to( f );
+ }
