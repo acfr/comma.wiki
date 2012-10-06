@@ -19,6 +19,9 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
  cat points.csv | csv-play --fields=t | points-to-cartesian --fields=,r,b,e | view-points --fields=,x,y,z,block,scalar
 
 == 5-minutes tutorial ==
+=== visiting ===
+<font color=red>todo</font>
+=== streams ===
 <font color=red>todo</font>
 
 == class overview ==
@@ -28,8 +31,7 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
 * format
 * options
 <font color=red>todo</font>
+This is just an overview of main classes. See doxygen documentation for details.
 
 == utilities overview ==
 <font color=red>todo</font>
-
-This is just overview of main classes. See doxygen documentation for details.
