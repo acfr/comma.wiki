@@ -1,0 +1,32 @@
+== motivation ==
+Tabular and comma-separated values are a simple and portable data model for streams of sensor readings, market quotes, data base records, etc. It is a trivial protocol for any homogeneous fixed-width data streams. It decouples the data and its descriptor (the meaning of its fields).
+
+The other force is: keeping arbitrary csv data human-readable, which is crucial for prototyping and debugging, without performance loss. Therefore, the csv library uses both ASCII and binary fixed-width data.
+
+=== an example ===
+The csv-style filters can be put together into a processing pipelines, mixed with standard utilities like cut, grep, sed, etc.
+
+Say, we have a sensor publishing timestamped 3D points in polar coordinates (for brevity assume they are ASCII). The fields are t,range,bearing,elevation,scan,intensity where one line looks like:
+
+ 20121006T122433,12.345,98.765,33.22,25,234
+
+The pipeline below converts them to Cartesian coordinates and visualises them in real time. This is an actual pipeline with some utilities implemented [https://github.com/acfr/snark elsewhere], using <b>comma/csv</b> library. The meaning of the fields is defined in the --fields command line option.
+
+ netcat localhost 12345 | points-to-cartesian --fields=,r,b,e | view-points --fields=,x,y,z,block,scalar
+
+Now, suppose, we have a log collected from this sensor and want to play it back:
+
+ cat points.csv | csv-play --fields=t | points-to-cartesian --fields=,r,b,e | view-points --fields=,x,y,z,block,scalar
+
+== 5-minutes tutorial ==
+<font color=red>todo</font>
+
+== class overview ==
+* ascii
+* binary
+* stream
+* format
+* options
+<font color=red>todo</font>
+
+This is just overview of main classes. See doxygen documentation for details.
