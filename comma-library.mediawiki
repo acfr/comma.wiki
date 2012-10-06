@@ -1,0 +1,44 @@
+== motivation ==
+
+=== a great divide ===
+Being a non-reflective language, C++ notoriously suffers of the great divide between strongly typed structures and serialized data representation.
+
+Representing C++ objects as XML, JSON, CSV, telecom protocol packets, etc, may require a number of libraries, often with convoluted, coupled, and opaque interfaces.
+
+The core purpose of the <b>comma</b> library is to cross this divide in a simple, generic, semantically clear, non-intrusive, and decoupled way.
+
+In the spirit of <a href=http://en.wikipedia.org/wiki/Pareto_principle>Pareto Principle</a>, the <b>comma </b> library serves well 70 per cent of common use cases. The practice shows that the remaining 30 per cent tend to never happen.
+
+<b>comma</b> is not intrusive and imposes minimum infrastructural requirements on the code.
+
+=== real time data streams ===
+<b>comma</b> was written to handle heavy streams of data in real time. It makes implementation of communication protocols easy. Often it allows handling third-party data on the fly. Its tool kit of command-line utilities helps to slice and dice offline and real-time data, both structured (e.g. json) and unstructured (e.g. csv).
+
+=== misc ===
+Additionally, <b>comma</b> implements various generic concepts that seemed to be missing in other open-source libraries at the time of its implementation.
+
+== library overview ==
+The core concepts of <b>comma</b> are visiting and visitors. Visiting and visitors are fully decoupled. It is easy to write custom visitors.
+
+Libraries implementing the core concepts:
+
+* <b>csv</b>: comma-separated data visitors and streams
+* <b>name_value</b>: name-value style visitors and streams (e.g. xml, json)
+* <b>visiting</b>: implements core concepts of non-intrusive visiting of arbitrary classes
+
+Other libraries:
+* <b>application</b>: helper classes: command line options, simple signal handlers
+* <b>base</b>: integral type definitions, exceptions
+* <b>containers</b>: cyclic buffer, etc
+* <b>dispatch</b>: generic double dispath
+* <b>io</b>: helper classes for socket streams, files streams, etc
+* <b>math</b>: floating point comparison, intervals, cyclic values, etc
+* <b>packed</b>: classes for easy definition of communication protocol packets
+* <b>string</b>: split, join, and other minor string utilities
+* <b>xpath</b>: class for xpaths like "/hello/world", "a.b.c[3].d" and operations on them, etc
+
+== installation ==
+=== Linux ===
+<font color=red>todo</font>
+=== Windows ===
+<font color=red>todo</font>
