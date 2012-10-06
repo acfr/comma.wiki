@@ -24,7 +24,7 @@ Libraries implementing the core concepts:
 
 * <b>csv</b>: comma-separated data visitors and streams
 * <b>name_value</b>: name-value style visitors and streams (e.g. xml, json)
-* <b>visiting</b>: implements core concepts of non-intrusive visiting of arbitrary classes
+* <b>[[visiting]]</b>: implements core concepts of non-intrusive visiting of arbitrary classes
 
 Other libraries:
 * <b>application</b>: helper classes: command line options, simple signal handlers
