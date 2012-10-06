@@ -39,6 +39,14 @@ Other libraries:
 
 == installation ==
 === Linux ===
-<font color=red>todo</font>
+Currently, only building from source. Requires boost, at least 1.42; and cmake. Something like:
+ mkdir ~/src
+ cd ~/src
+ git clone https://github.com/acfr/comma.git
+ mkdir -p ~/build/comma
+ cd ~/build/comma
+ ccmake ~/src/comma
+ make
+ sudo make install
 === Windows ===
 <font color=red>todo</font>
