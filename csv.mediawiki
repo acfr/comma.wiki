@@ -98,9 +98,10 @@ Assume now that the input has timestamp as the first field and that timestamp sh
          if( !point_xyz ) { break; }
          // substitute x,y,z for range,bearing,elevation, leaving timestamp unchanged
          // in the line just read is.last()
-         os.write( point_xyz.to_polar(), is.last() );
+         os.ascii().write( point_xyz.to_polar(), is.last() );
      }
  }
+The binary streams work in the same way, except you need to specify binary format in csv::options.
 See csv utilities and unit tests for more generic usage examples. See doxygen documentation for details.
 == class overview ==
 * ascii<T>: conversions between an ascii csv string and a class
@@ -108,6 +109,7 @@ See csv utilities and unit tests for more generic usage examples. See doxygen do
 * input_stream<T>,output_stream<T>: strongly typed input/output streams of csv or binary fixed-width data
 * format: binary format definitions and operations
 * options: csv options
+* names: a field name visitor
 This is just an overview of main classes. See doxygen documentation for details.
 
 == utilities overview ==
