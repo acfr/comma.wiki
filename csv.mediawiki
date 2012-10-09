@@ -104,12 +104,12 @@ Assume now that the input has timestamp as the first field and that timestamp sh
 The binary streams work in the same way, except you need to specify binary format in csv::options.
 See csv utilities and unit tests for more generic usage examples. See doxygen documentation for details.
 == class overview ==
-* ascii<T>: conversions between an ascii csv string and a class
-* binary<T>: conversions between a binary fixed-width buffer and a class
-* input_stream<T>,output_stream<T>: strongly typed input/output streams of csv or binary fixed-width data
-* format: binary format definitions and operations
-* options: csv options
-* names: a field name visitor
+* '''ascii<T>''': conversions between an ascii csv string and a class
+* '''binary<T>''': conversions between a binary fixed-width buffer and a class
+* '''input_stream<T>''','''output_stream<T>''': strongly typed input/output streams of csv or binary fixed-width data
+* '''format''': binary format definitions and operations
+* '''options''': csv options
+* '''names''': a field name visitor
 This is just an overview of main classes. See doxygen documentation for details.
 
 == utilities overview ==
