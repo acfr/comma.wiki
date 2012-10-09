@@ -20,7 +20,44 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
 
 == 5-minutes tutorial ==
 === visiting ===
-<font color=red>todo</font>
+There are two basic visitor facades: csv::ascii and csv::binary.
+==== ascii ====
+Assume, we have a structure foo with visiting traits defined (see [visiting]).
+ #include <comma/csv/ascii.h>
+ #include "foo.h"
+ // ...
+ foo f;
+ {
+     std::string s = "25,world,is,so,gloomy";
+     comma::csv::ascii< foo > ascii( "index,,,,world" );
+     ascii.get( f, s );
+     std::cerr << f.index << std::endl; // prints: 25
+     std::cerr << f.world << std::endl; // prints: gloomy
+     f.index = 99;
+     ascii.put( f, s );
+     std::cerr << s << std::endl; // prints: 99,world,is,so,gloomy
+ }
+ {
+     std::string s = "88,world,is,so,happy";
+     comma::csv::ascii< foo > ascii( ",,,,happy" );
+     ascii.get( f, s );
+     std::cerr << f.index << std::endl; // still prints 99
+     std::cerr << f.world << std::endl; // prints: happy
+ }
+==== binary ====
+For binary, we need to specify not only fields, but also the binary format.
+ #include <sstream>
+ #include <comma/csv/binary.h>
+ #include "foo.h"
+ // ...
+ foo f;
+ {
+     // binary fixed-width visitor for integer, fixed-length string and two unsigned ints
+     comma::csv::binary< foo > binary( "i,s[8],2ui", "index,world" );
+     std::vector< char > buf( binary.size() );
+     // put index in the first 4 bytes and f.world value in the next 8 bytes
+     binary.put( f, &buf[0] );
+ }
 === streams ===
 <font color=red>todo</font>
 
@@ -35,9 +72,9 @@ This is just an overview of main classes. See doxygen documentation for details.
 == utilities overview ==
 All utilities can handle both ascii csv and binary data in the same way, unless stated otherwise, e.g:
 Play back ascii csv data with the timestamp in the 3rd field:
- csv-play --fields=,,t
+ cat timestamped.csv | csv-play --fields=,,t
 Play back ascii csv data with the timestamp in the 3rd field, where the fields are unsigned int, double, time,int:
- csv-play --fields=,,t --binary=ui,d,t,i
+ cat timestamped.bin | csv-play --fields=,,t --binary=ui,d,t,i
 * csv-bin-cut: similar to linux cut, but handles binary fixed-width data
 * csv-calc: column-wise operations on csv files: min, max, mean, stderr, diameter, etc
 * csv-crc: append/check/strip crc field
