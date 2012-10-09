@@ -48,6 +48,13 @@ E.g. in foo.h:
          v.apply( "world", f.world );
          v.apply( "index", f.index );
      }
+
+     template < typename K, typename V > void visit( const K& k, const foo& f, V& v )
+     {
+         v.apply( "hello", f.hello );
+         v.apply( "world", f.world );
+         v.apply( "index", f.index );
+     }
  };
  } }
 Say, in main.cpp:
