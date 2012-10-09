@@ -1,7 +1,7 @@
 == motivation ==
-Tabular and comma-separated values are a simple and portable data model for streams of sensor readings, market quotes, data base records, etc. It is a trivial protocol for any homogeneous fixed-width data streams. It decouples the data and its descriptor (the meaning of its fields).
+Tabular and comma-separated values are a simple and portable data model for streams of sensor readings, market quotes, data base records, etc. It is a trivial protocol for any homogeneous fixed-width data streams. It decouples the csv data and the meaning of its fields. Therefore, different classes or utilities can assign different meanings to the fields.
 
-The other force is: keeping arbitrary csv data human-readable, which is crucial for prototyping and debugging, without performance loss. Therefore, the csv library uses both ASCII and binary fixed-width data.
+The other force is: keeping arbitrary csv data human-readable, which is crucial for prototyping, debugging, and simple data operations, without performance loss. Therefore, the csv library uses both ASCII and binary fixed-width data.
 
 === an example ===
 The csv-style filters can be put together into a processing pipelines, mixed with standard utilities like cut, grep, sed, etc.
@@ -25,13 +25,33 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
 <font color=red>todo</font>
 
 == class overview ==
-* ascii
-* binary
-* stream
-* format
-* options
-<font color=red>todo</font>
+* ascii<T>: conversions between an ascii csv string and a class
+* binary<T>: conversions between a binary fixed-width buffer and a class
+* input_stream<T>,output_stream<T>: strongly typed input/output streams of csv or binary fixed-width data
+* format: binary format definitions and operations
+* options: csv options
 This is just an overview of main classes. See doxygen documentation for details.
 
 == utilities overview ==
-<font color=red>todo</font>
+All utilities can handle both ascii csv and binary data in the same way, unless stated otherwise, e.g:
+Play back ascii csv data with the timestamp in the 3rd field:
+ csv-play --fields=,,t
+Play back ascii csv data with the timestamp in the 3rd field, where the fields are unsigned int, double, time,int:
+ csv-play --fields=,,t --binary=ui,d,t,i
+* csv-bin-cut: similar to linux cut, but handles binary fixed-width data
+* csv-calc: column-wise operations on csv files: min, max, mean, stderr, diameter, etc
+* csv-crc: append/check/strip crc field
+* csv-from-bin: take binary in given format, output ascii csv
+* csv-join: join two csv streams by one or more fields
+* csv-make-blocks: add block size column according to given rules
+* csv-paste: same as linux paste, but works on ascii, binary, and constants
+* csv-play: play back by time field one or more inputs
+* csv-size: take binary format, output record size (e.g. csv-size t,d,ui will output 20)
+* csv-split: split input by timestamp or other field
+* csv-thin: randomly thin the input at given rate
+* csv-time-delay: add given time delay to a timestamp
+* csv-time-join: same as csv-join, but joins by monotonous timestamp column and thus works on streams
+* csv-time-stamp: add system time as a timestamp column
+* csv-time: convert between a few time formats
+* csv-to-bin: take ascii csv, output binary in given format
+<font color=red>todo: brush up the csv operations for completeness</font>
