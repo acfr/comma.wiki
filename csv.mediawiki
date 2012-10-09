@@ -29,6 +29,11 @@ Assume, we have a structure foo with visiting traits defined (see [visiting]).
  foo f;
  {
      std::string s = "25,world,is,so,gloomy";
+     // ascii csv visitor for given csv fields
+     // the fields can be either flat: --fields=x,y,z
+     // or hierarchical, e.g: --fields=from/x,from/y,from/z,to/x,to/y,to/z
+     // where hierarchical fields can be collapsed, e.g: --fields=from,to means the same
+     // as the example in the 
      comma::csv::ascii< foo > ascii( "index,,,,world" );
      ascii.get( f, s );
      std::cerr << f.index << std::endl; // prints: 25
@@ -59,8 +64,44 @@ For binary, we need to specify not only fields, but also the binary format.
      binary.put( f, &buf[0] );
  }
 === streams ===
-<font color=red>todo</font>
+comma::csv::ascii and comma::csv::binary are less often, than the csv streams, which are useful for any utility that takes an input stream of csv data, does something to it, and outputs as a csv stream of another type.
 
+For convenience they use csv::options to specify fields, binary format, delimiter, and full_xpath flag.
+
+E.g. we want to read Cartesian points and output points in polar coordinates. Assume, we have point_xyz, point_polar, and conversions between them defined elsewhere.
+
+ #include "point.h" // suppose, it defines point_xyz, etc
+ #include <comma/csv/stream.h>
+ int main( int, char** )
+ {
+     comma::csv::input_stream< point_xyz > is( std::cin );
+     comma::csv::output_stream< point_polar > os( std::cout );
+     while( std::cin.good() )
+     {
+         const point_xyz* = is.read();
+         if( !point_xyz ) { break; }
+         os.write( point_xyz.to_polar() );
+     }
+ }
+Assume now that the input has timestamp as the first field and that timestamp should be output with each point without change:
+ #include "point.h" // suppose, it defines point_xyz, etc
+ #include <comma/csv/stream.h>
+ int main( int, char** )
+ {
+     comma::csv::options input_options( ",x,y,z" );
+     comma::csv::options output_options( ",range,bearing,elevation" );
+     comma::csv::input_stream< point_xyz > is( std::cin, input_options );
+     comma::csv::output_stream< point_polar > os( std::cout, output_options );
+     while( std::cin.good() )
+     {
+         const point_xyz* = is.read();
+         if( !point_xyz ) { break; }
+         // substitute x,y,z for range,bearing,elevation, leaving timestamp unchanged
+         // in the line just read is.last()
+         os.write( point_xyz.to_polar(), is.last() );
+     }
+ }
+See csv utilities and unit tests for more generic usage examples. See doxygen documentation for details.
 == class overview ==
 * ascii<T>: conversions between an ascii csv string and a class
 * binary<T>: conversions between a binary fixed-width buffer and a class
