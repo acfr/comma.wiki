@@ -34,7 +34,7 @@ E.g. in foo.h:
  {
      struct hello_type hello;
      std::string world;
-     int i;
+     int index;
  }
  
  // the only routine part: define how we visit foo in some header
@@ -46,7 +46,7 @@ E.g. in foo.h:
      {
          v.apply( "hello", f.hello );
          v.apply( "world", f.world );
-         v.apply( "i", f.i );
+         v.apply( "index", f.index );
      }
  };
  } }
@@ -59,7 +59,8 @@ Say, in main.cpp:
  int main( int, char** )
  {
      // load foo from xml
-     foo f = comma::from_xml< foo >( "foo.xml" );
+     std::ifstream ifs( "foo.xml" );
+     foo f = comma::from_xml< foo >( ifs );
  
      // output to stdout as json
      comma::to_json( std::cout, f );
