@@ -22,7 +22,7 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
 === visiting ===
 There are two basic visitor facades: csv::ascii and csv::binary.
 ==== ascii ====
-Assume, we have a structure foo with visiting traits defined (see [visiting]).
+Assume, we have a structure foo with visiting traits defined (see [[visiting]]).
  #include <comma/csv/ascii.h>
  #include "foo.h"
  // ...
