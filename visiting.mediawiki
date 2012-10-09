@@ -110,7 +110,7 @@ Usage:
  {
      foo f;
      f.world = "theatre";
-     f.i = 20;
+     f.index = 20;
      // either:
      comma::visiting::apply( print_name_value(), f );
      // or an equivalent form:
