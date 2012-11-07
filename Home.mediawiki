@@ -23,7 +23,6 @@ The core concepts of <b>comma</b> are visiting and visitors. Visiting and visito
 Libraries implementing the core concepts:
 
 * <b>[[csv]]</b>: comma-separated data visitors and streams
-* <b>name_value</b>: name-value style visitors and streams (e.g. xml, json)
 * <b>[[visiting]]</b>: implements core concepts of non-intrusive visiting of arbitrary classes
 
 Other libraries:
@@ -33,6 +32,7 @@ Other libraries:
 * <b>dispatch</b>: generic double dispath
 * <b>io</b>: helper classes for socket streams, files streams, etc
 * <b>math</b>: floating point comparison, intervals, cyclic values, etc
+* <b>name_value</b>: name-value style visitors and streams (e.g. xml, json)
 * <b>packed</b>: classes for easy definition of communication protocol packets
 * <b>string</b>: split, join, and other minor string utilities
 * <b>xpath</b>: class for xpaths like "/hello/world", "a.b.c[3].d" and operations on them
