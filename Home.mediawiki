@@ -37,6 +37,8 @@ Other libraries:
 * <b>string</b>: split, join, and other minor string utilities
 * <b>xpath</b>: class for xpaths like "/hello/world", "a.b.c[3].d" and operations on them
 
+Here is the doxygen documentation: [http://acfr.github.com/comma]
+
 == downloads ==
 === release 1.0 ===
 If building from source:
