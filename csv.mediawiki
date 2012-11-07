@@ -114,8 +114,10 @@ This is just an overview of main classes. See doxygen documentation for details.
 
 == utilities overview ==
 All utilities can handle both ascii csv and binary data in the same way, unless stated otherwise, e.g:
+
 Play back ascii csv data with the timestamp in the 3rd field:
  cat timestamped.csv | csv-play --fields=,,t
+
 Play back ascii csv data with the timestamp in the 3rd field, where the fields are unsigned int, double, time,int:
  cat timestamped.bin | csv-play --fields=,,t --binary=ui,d,t,i
 * '''csv-bin-cut''': similar to linux cut, but handles binary fixed-width data
