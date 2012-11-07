@@ -39,7 +39,11 @@ Other libraries:
 
 == installation ==
 === Linux ===
-Currently, only building from source. Requires boost, at least 1.42; and cmake. Something like:
+Currently, only building from source.
+
+Requires boost, at least 1.42; and cmake. There are a couple of optional useful utilities that require libzmq.
+
+Something like:
  mkdir ~/src
  cd ~/src
  git clone https://github.com/acfr/comma.git
