@@ -3,10 +3,10 @@ Tabular and comma-separated values are a simple and portable data model for stre
 
 The other force is: keeping arbitrary csv data human-readable, which is crucial for prototyping, debugging, and simple data operations, without performance loss. Therefore, the csv library uses both ASCII and binary fixed-width data with simple converters.
 
-Thus, The idea is to:
-* represent the whole system operation a bunch of csv data streams and transformations on them, which applies to very many real-life use cases
+Thus, the idea is to:
 * keep the unstructured fixed-width data separate from their meaning: the data user assigns the meaning to the data ("pull model" for the meaning)
 * be able to tap to those flows at any point, either to redirect them or to simply see what is going on
+* a generally, represent the whole system operation a bunch of csv data streams and transformations on them, which applies to very many real-life use cases
 
 === an example ===
 The csv-style filters can be put together into a processing pipelines, mixed with standard utilities like cut, grep, sed, etc.
