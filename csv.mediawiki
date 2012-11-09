@@ -37,8 +37,7 @@ Assume, we have a structure foo with visiting traits defined (see [[visiting]]).
      // ascii csv visitor for given csv fields
      // the fields can be either flat: --fields=x,y,z
      // or hierarchical, e.g: --fields=from/x,from/y,from/z,to/x,to/y,to/z
-     // where hierarchical fields can be collapsed, e.g: --fields=from,to means the same
-     // as the example in the 
+     // where hierarchical fields can be collapsed, e.g: --fields=from,to means the same as above
      comma::csv::ascii< foo > ascii( "index,,,,world" );
      ascii.get( f, s );
      std::cerr << f.index << std::endl; // prints: 25
