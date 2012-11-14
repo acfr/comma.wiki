@@ -33,7 +33,7 @@ Other libraries:
 * <b>io</b>: helper classes for socket streams, files streams, etc
 * <b>math</b>: floating point comparison, intervals, cyclic values, etc
 * <b>name_value</b>: name-value style visitors and streams (e.g. xml, json)
-* <b>packed</b>: classes for easy definition of communication protocol packets
+* <b>[[packed]]</b>: classes for easy definition of communication protocol packets
 * <b>string</b>: split, join, and other minor string utilities
 * <b>xpath</b>: class for xpaths like "/hello/world", "a.b.c[3].d" and operations on them
 
