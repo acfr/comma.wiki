@@ -71,24 +71,6 @@ We can serialize the structure back into a string using '''name_value::put()''':
 
 Now '''s''' equals "filename=test.txt;size=10;alpha=1;beta=2".
 
-=== nameless values ===
-
-Sometimes we may want to have values without names, for example to write shorter command line options.
-
-For example, if we would like to specify properties of an input file, we might write: '''"test.txt;size=10;alpha=1;beta=2"''', omitting that '''test.txt''' is the file name.
-
-In that case, we can pass default names to the '''name_value::parser''', which will be added to the nameless values:
-
- std::string s = "data.csv;size=100;alpha=0.1;beta=0.3";
- comma::name_value::parser parser( "filename" );
- config c = nameValue.get< config >( s );
-
-The default names can be passed as comma separated fields. For example, if we also don't want to write the name "alpha", we can do:
-
- std::string s = "data.csv;size=100;0.1;beta=0.3";
- comma::name_value::parser parser( "filename,,alpha" );
- config c = parser.get< Config >( s );
-
 === nested structures ===
 
 '''name_value::parser''' also supports nested structures.
@@ -119,6 +101,45 @@ If '''full_path_as_name''' is set to '''false''' in the constructor and there is
  std::string s = "filename=data.csv;size=100;alpha=0.1;a=1;b=2;beta=0.3";
  comma::name_value::Parser nameValue( ';', '=', false );
  config c = nameValue.get< c >( s );
+
+=== nameless values ===
+
+Sometimes we may want to have values without names, for example to write shorter command line options.
+
+For example, if we would like to specify properties of an input file, we might write: '''"test.txt;size=10;alpha=1;beta=2"''', omitting that '''test.txt''' is the file name.
+
+In that case, we can pass default names to the '''name_value::parser''', which will be added to the nameless values:
+
+ std::string s = "data.csv;size=100;alpha=0.1;beta=0.3";
+ comma::name_value::parser parser( "filename" );
+ config c = nameValue.get< config >( s );
+
+The default names can be passed as comma separated fields. For example, if we also don't want to write the name "alpha", we can do:
+
+ std::string s = "data.csv;size=100;0.1;beta=0.3";
+ comma::name_value::parser parser( "filename,,alpha" );
+ config c = parser.get< Config >( s );
+
+=== boolean values ===
+
+ struct properties { bool verbose; int num; };
+ // define visiting traits for properties...
+ comma::name_value::parser parser;
+
+ std::string s = "num=5";
+ properties p = parser.get< properties >( s ); // verbose untouched
+
+ std::string s = "num=5;verbose=false";
+ properties p = parser.get< properties >( s ); // verbose == false
+
+ std::string s = "num=5;verbose=true";
+ properties p = parser.get< properties >( s ); // verbose == true
+
+ std::string s = "num=5;verbose=1";
+ properties p = parser.get< properties >( s ); // verbose == true
+
+ std::string s = "num=5;verbose";
+ properties p = parser.get< properties >( s ); // verbose == true
 
 == name_value::map ==
 
