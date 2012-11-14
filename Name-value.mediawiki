@@ -30,7 +30,7 @@ Let's declare a struct containing some configuration:
      double beta;        
  };
 
-[[visiting As usual]], we need to write the visiting traits for '''config''':
+As usual (see [[visiting]]), we need to define the visiting traits for '''config''':
 
  namespace comma { namespace visiting {
  template <> struct traits< config >
