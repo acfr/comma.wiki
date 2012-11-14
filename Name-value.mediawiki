@@ -61,7 +61,7 @@ Now we can deserialize an instance of '''config''' from a string:
  comma::name_value::parser parser;
  config c = parser.get< config >( s );
 
-=== putting a structure into a string ==
+=== putting a structure into a string ===
 
 We can serialize the structure back into a string using '''name_value::put()''':
 
@@ -138,3 +138,7 @@ On construction, '''name_value::map''' parses the input string and constructs a 
  std::string s = "filename=data;binary";
  comma::name_value::map map( s );
  bool binary = map.exists( "binary" ); // will be true
+
+== property tree conversion functions ==
+
+<font color=red>todo</font>
