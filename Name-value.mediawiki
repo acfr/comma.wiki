@@ -2,7 +2,7 @@
 
 == artifacts ==
 
-# '''name_value::parser''', '''name_value::map''': parsing name-value pairs at one level, e.g. '''a=5;b=6''', but ''not'' '''a={b=10;c=20}"; it is very useful for structured command line options
+# '''name_value::parser''', '''name_value::map''': parsing name-value pairs at one level, e.g. '''a=5;b=6''', but ''not'' '''a={b=10;c=20}"'''; it is very useful for structured command line options
 # various functions for serialization/deserialization of arbitrary C++ structures as json, XML, path-value pairs, etc.
 # '''name-value-convert''': utility that converts between json, XML, ini files, path-value pairs, etc
 # '''name-value-get''': utility that gets value by name from json, XML, ini files, path-value pairs, etc
