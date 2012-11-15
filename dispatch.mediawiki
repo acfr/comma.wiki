@@ -6,6 +6,46 @@ Under the hood it does 2 dynamic casts, but the purpose of this library is not a
 
 === non-invasive ===
 
+Let us start with main() to demonstrate the usage:
+ #include <iostream>
+ #include "our_type_definitions.h" // see below
+
+ int main( int, char** )
+ {
+     comma::dispatch::handler* h = new hunter;
+     comma::dispatch::handler* s = new soldier;
+
+     comma::dispatch::dispatched_base* dh = new dispatched< human >;
+     comma::dispatch::dispatched_base* dw = new dispatched< wolf >;
+     comma::dispatch::dispatched_base* ds = new dispatched< star >;
+
+     std::cerr  << std::endl << "hunter:" << std::endl;
+     dh->dispatch_to( h );
+     dw->dispatch_to( h );
+     ds->dispatch_to( h );
+
+     std::cerr  << std::endl << "soldier:" << std::endl;
+     dh->dispatch_to( s );
+     dw->dispatch_to( s );
+     ds->dispatch_to( s );
+
+     return 0;
+ }
+
+The output will be:
+
+ hunter:
+     said hi to a human
+     shot a wolf
+     saw a star
+ 
+ soldier:
+     shot a human
+     said hi to a wolf
+     saw aliens landing
+
+Out type definitions:
+
 Suppose, we do not want the classes '''human''', '''wolf''', and '''star''' to be coupled with '''dispatch::dispatched''' (e.g. they are legacy classes that we cannot change) defined as following:
 
  struct human {};
@@ -39,35 +79,3 @@ Define handlers:
      void handle( dispatched< wolf >& w ) { std::cerr << "    said hi to a wolf" << std::endl; }
      void handle( dispatched< star >& s ) { std::cerr << "    saw aliens landing" << std::endl; }
  };
-
-Define main:
-
- int main( int, char** )
- {
-     comma::dispatch::handler* h = new hunter;
-     comma::dispatch::handler* s = new soldier;
-     comma::dispatch::dispatched_base* dh = new dispatched< human >;
-     comma::dispatch::dispatched_base* dw = new dispatched< wolf >;
-     comma::dispatch::dispatched_base* ds = new dispatched< star >;
-     std::cerr  << std::endl << "hunter:" << std::endl;
-     dh->dispatch_to( h );
-     dw->dispatch_to( h );
-     ds->dispatch_to( h );
-     std::cerr  << std::endl << "soldier:" << std::endl;
-     dh->dispatch_to( s );
-     dw->dispatch_to( s );
-     ds->dispatch_to( s );
-     return 0;
-}
-
-The output should be:
-
- hunter:
-     said hi to a human
-     shot a wolf
-     saw a star
- 
- soldier:
-     shot a human
-     said hi to a wolf
-     saw aliens landing
