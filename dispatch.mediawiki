@@ -4,7 +4,57 @@ Under the hood it does 2 dynamic casts, but the purpose of this library is not a
 
 == examples ==
 
+=== a simple example ===
+
+ #include <iostream>
+ #include <comma/dispatch/dispatched.h>
+ 
+ // dispatched classes 
+ struct fish : public comma::dispatch::dispatched< fish > {};
+ struct butterfly : public comma::dispatch::dispatched< butterfly > {};
+ 
+ // handlers
+ struct fisherman : public dispatch::handler_of< fish >
+                  , public dispatch::handler_of< butterfly >
+ {
+     void handle( fish& f ) { std::cerr << "    caught a fish" << std::endl; }
+     void handle( butterfly& f ) { std::cerr << "    used butterfly as a bait" << std::endl; }
+ };
+ 
+ struct scientist : public dispatch::handler_of< fish >
+                  , public dispatch::handler_of< butterfly >
+ {
+     void handle( fish& f ) { std::cerr << "    does not care about fish" << std::endl; }
+     void handle( butterfly& f ) { std::cerr << "    pinned butterfly in his collection" << std::endl; }
+ };
+ 
+ int main( int ac, char** av )
+ {
+     comma::dispatch::handler* f = new fisherman;
+     comma::dispatch::handler* s = new scientist;
+     comma::dispatch::dispatched_base* df = new fish;
+     comma::dispatch::dispatched_base* db = new butterfly;
+     std::cerr  << std::endl << "fisherman:" << std::endl;
+     df->dispatch_to( f );
+     db->dispatch_to( f );
+     std::cerr  << std::endl << "scientist:" << std::endl;
+     df->dispatch_to( s );
+     db->dispatch_to( s );
+ }
+
+The output will be:
+
+ fisherman:
+     caught a fish
+     used butterfly as a bait
+ 
+ scientist:
+     does not care about fish
+     pinned butterfly in his collection
+
 === non-invasive ===
+
+Suppose, we do not want the classes that we want to dispatch with '''dispatch::dispatched''' (e.g. they are legacy classes that we cannot change, but this decoupling is generally a good idea):
 
 Let us start with main() to demonstrate the usage:
  #include <iostream>
