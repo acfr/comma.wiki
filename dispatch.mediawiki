@@ -54,7 +54,7 @@ The output will be:
 
 === non-invasive ===
 
-Suppose, we do not want the classes that we want to dispatch with '''dispatch::dispatched''' (e.g. they are legacy classes that we cannot change, but this decoupling is generally a good idea):
+Suppose, we do not want our classes to be coupled with '''dispatch::dispatched''' (e.g. they are legacy classes that we cannot change, but this decoupling is generally a good idea):
 
 Let us start with main() to demonstrate the usage:
  #include <iostream>
