@@ -80,7 +80,7 @@ The output should be:
      said hi to a human
      shot a wolf
      saw a star
-
+ 
  soldier:
      shot a human
      said hi to a wolf
