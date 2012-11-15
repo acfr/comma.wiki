@@ -9,26 +9,26 @@ Under the hood it does 2 dynamic casts, but the purpose of this library is not a
 Let us start with main() to demonstrate the usage:
  #include <iostream>
  #include "our_type_definitions.h" // see below
-
+ 
  int main( int, char** )
  {
      comma::dispatch::handler* h = new hunter;
      comma::dispatch::handler* s = new soldier;
-
+ 
      comma::dispatch::dispatched_base* dh = new dispatched< human >;
      comma::dispatch::dispatched_base* dw = new dispatched< wolf >;
      comma::dispatch::dispatched_base* ds = new dispatched< star >;
-
+ 
      std::cerr  << std::endl << "hunter:" << std::endl;
      dh->dispatch_to( h );
      dw->dispatch_to( h );
      ds->dispatch_to( h );
-
+ 
      std::cerr  << std::endl << "soldier:" << std::endl;
      dh->dispatch_to( s );
      dw->dispatch_to( s );
      ds->dispatch_to( s );
-
+ 
      return 0;
  }
 
