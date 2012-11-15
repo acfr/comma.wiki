@@ -10,8 +10,8 @@ Under the hood it does 2 dynamic casts, but the purpose of this library is not a
  #include <comma/dispatch/dispatched.h>
  
  // dispatched classes 
- struct fish : public comma::dispatch::dispatched< fish > {};
- struct butterfly : public comma::dispatch::dispatched< butterfly > {};
+ struct fish : public comma::dispatch::dispatched< fish > { /* define methods as usual */ };
+ struct butterfly : public comma::dispatch::dispatched< butterfly > { /* define methods as usual */ };
  
  // handlers
  struct fisherman : public dispatch::handler_of< fish >
