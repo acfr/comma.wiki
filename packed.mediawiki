@@ -63,18 +63,6 @@ We can refer to the members of header and body naturally both for reading and wr
 
 Sending and receiving the packet with nested structures is the same as in the simple example above.
 
-== implementation note ==
-
-Technically, the structure size as the second template parameter of '''packed::struct''' is superfluous, since the size can be deduced from '''sizeof(foo)''':
-
- // 22 is not strictly required in the next line
- struct foo : public comma::packed::struct< foo, 22 >
-
-You can also write, but that will disable size check at the compile time:
- struct foo : public comma::packed::struct< foo > 
-
-In practice, human errors in the packet layout are very common, thus, the first form is recommended.
-
 == field types ==
 
 Currently, the field types implemented are:
