@@ -6,7 +6,7 @@ Under the hood it does 2 dynamic casts, but the purpose of this library is not a
 
 === non-invasive ===
 
-Suppose, we do not want the classes '''human''' and '''wolf''' to be coupled with '''dispatch::dispatched''' (e.g. they are legacy classes that we cannot change) defined as following:
+Suppose, we do not want the classes '''human''', '''wolf''', and '''star''' to be coupled with '''dispatch::dispatched''' (e.g. they are legacy classes that we cannot change) defined as following:
 
  struct animal
  {
