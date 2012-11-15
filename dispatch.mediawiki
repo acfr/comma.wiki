@@ -1,6 +1,8 @@
 Generic wrappers for the double dispatch.
 
-Under the hood it does 2 dynamic casts, but the purpose of this library is not all-beating performance, but convenient semantics. After all dynamic cast not necessarily is the main performance bottleneck.
+Under the hood it does 2 dynamic casts, but the purpose of this library is not all-beating performance, but convenient semantics.
+
+After all dynamic cast not necessarily is the main performance bottleneck.
 
 == examples ==
 
