@@ -48,7 +48,7 @@ If building from source:
 Currently, you need to build release from source (see below)
 
 ==== Windows ====
-Installer: [http://acfr.github.com/comma/1.0/windows/comma-1.0.1-win32.exe]
+Installer: [https://github.com/downloads/acfr/comma/comma-1.0.1-win32.exe]
 
 == building from source ==
 === Linux ===
