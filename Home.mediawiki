@@ -82,4 +82,16 @@ Use git, cmake [http://www.cmake.org/] and Visual Studio (VS9 and later should w
 
 You may find 'tortoise git' useful to pull the source: [https://code.google.com/p/tortoisegit/] but any git client will do the job.
 
-Build out of source, make a build directory that is not a subdirectory of the source. Point cmake at the top level source folder (that contains CMakeLists.txt) and select your build environment (e.g. Visual Studio). Configure and point to the installed locations of your dependencies such as boost). After configuring and generating, cmake will generate a solution file (comma.sln) for Visual Studio, which you can double click to load. Build the "BUILD_ALL" project. If successful, build the "INSTALL" project and the binaries will be placed in the install path chosen in cmake (by default, it installs to 'program files'). Add the bin path (e.g. ...program files\comma\bin) to your system path. To test the installation, refer to the windows downloads section above.
+Build out of source, make a build directory that is not a subdirectory of the source.
+
+Run cmake and point it to the top level source folder (that contains CMakeLists.txt) and select your build environment (e.g. Visual Studio).
+
+Configure and point to the installed locations of your dependencies such as boost).
+
+Configure, then Generate and cmake will generate a solution file (comma.sln) for Visual Studio. Double click to load it. 
+
+In Visual Studio, build the "BUILD_ALL" project.
+
+If successful (no errors), build the "INSTALL" project and the binaries will be placed in the install path chosen in cmake (by default, it installs to 'program files').
+
+Add the bin path (e.g. ...program files\comma\bin) to your system path. To test the installation, refer to the windows downloads section above.
