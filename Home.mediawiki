@@ -104,3 +104,8 @@ In Visual Studio, build the "BUILD_ALL" project.
 If successful (no errors), build the "INSTALL" project and the binaries will be placed in the install path chosen in cmake (by default, it installs to 'program files').
 
 Add the bin path (e.g. ...program files\comma\bin) to your system path. To test the installation, refer to the windows downloads section above.
+
+== authors ==
+[http://db.acfr.usyd.edu.au/content.php/232.html?personid=325 Vsevolod Vlaskine]
+
+Cedric Wohlleber
