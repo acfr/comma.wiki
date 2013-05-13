@@ -42,7 +42,7 @@ See the doxygen documentation for more: [http://acfr.github.com/comma]
 == downloads ==
 === release 1.0.3 ===
 If building from source:
- git clone https://github.com/acfr/comma.git -b 1.0
+ git clone https://github.com/acfr/comma.git -b 1.0.3
 
 ==== Linux ====
 Currently, you need to build release from source (see below)
