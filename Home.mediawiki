@@ -7,7 +7,7 @@ Representing C++ objects as XML, JSON, CSV, telecom protocol packets, etc, may r
 
 The core purpose of the <b>comma</b> library is to cross this divide in a simple, generic, semantically clear, non-intrusive, and decoupled way.
 
-The <b>comma </b> library serves well 70 per cent of common use cases. The practice shows that the remaining 30 per cent tend to never happen.
+The <b>comma</b> library serves well 70 per cent of common use cases. The practice shows that the remaining 30 per cent tend to never happen.
 
 <b>comma</b> is not intrusive and imposes minimum infrastructural coupling if any on the code.
 
@@ -40,7 +40,7 @@ Other libraries:
 See the doxygen documentation for more: [http://acfr.github.com/comma]
 
 == downloads ==
-=== release 1.0 ===
+=== release 1.0.3 ===
 If building from source:
  git clone https://github.com/acfr/comma.git -b 1.0
 
