@@ -44,6 +44,9 @@ See the doxygen documentation for more: [http://acfr.github.com/comma]
 If building from source:
  git clone https://github.com/acfr/comma.git -b 1.0.3
 
+The latest version is usually stable and contains lots of bug fixes and new features. Get that if you want:
+ git clone https://github.com/acfr/comma.git
+
 ==== Linux ====
 Currently, you need to build release from source (see below)
 
