@@ -98,7 +98,9 @@ Build out of source, make a build directory that is not a subdirectory of the so
 
 Run cmake and point it to the top level source folder (that contains CMakeLists.txt) and select your build environment (e.g. Visual Studio).
 
-Configure and point to the installed locations of your dependencies such as boost).
+Configure and point to the installed locations of your dependencies such as boost.
+
+Note currently zeromq does not work on windows if you use the latest version, as they've broken backwards compatibility. Ensure that the cmake setting comma_BUILD_ZEROMQ is turned off.
 
 Configure, then Generate and cmake will generate a solution file (comma.sln) for Visual Studio. Double click to load it. 
 
