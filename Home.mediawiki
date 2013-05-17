@@ -74,7 +74,7 @@ These pre-built packages are built using Visual Studio 2010 and NSIS, all via cm
 === Linux ===
 Currently, only building from source.
 
-Requires boost, at least 1.42; and cmake. There are a couple of optional useful utilities that require libzmq.
+Requires boost, at least 1.42; and cmake. There are a couple of optional useful utilities that require libzmq v2.2.0
 
 Run git clone specific release (tags like 1.0), if you don't want the latest stuff.
 
@@ -100,7 +100,7 @@ Run cmake and point it to the top level source folder (that contains CMakeLists.
 
 Configure and point to the installed locations of your dependencies such as boost.
 
-Note currently zeromq does not work on windows if you use the latest version, as they've broken backwards compatibility. Ensure that the cmake setting comma_BUILD_ZEROMQ is turned off.
+If you don't need to link to zeromq, don't bother, but if you want to, it compiles on windows with version 2.2.0: [http://www.zeromq.org/distro:microsoft-windows]. Download the installer, make sure to turn on the "source" option during the installation (off by default) and once installed, add the zeromq bin path to your "path" system environment variable.
 
 Configure, then Generate and cmake will generate a solution file (comma.sln) for Visual Studio. Double click to load it. 
 
