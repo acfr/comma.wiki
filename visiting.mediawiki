@@ -5,7 +5,7 @@ In <b>comma</b>, visiting:
 * is applied to a single object (as opposed to visiting several object in parallel)
 * supports, although not imposes, key-value semantics where the key may be visitable, too
 * is done depth-first
-* <b>caveat</b>: is recursive and therefore may not scale to very deep structures, e.g. arbitrary trees
+* <b>caveat</b>: is recursive and therefore may not scale for very deep structures, e.g. arbitrary trees
 * <b>caveat</b>: is specialized and unwound in compile time, therefore it may substantially increase compilation time and is better to put visiting traits (see below) in a separate header and include only where they are actually used
 
 All the aspects of visiting are decoupled: the visited class, the visitor, and the visiting traits do not need to know about each other: no base classes to derive or alike. Any new visitor will work on a visitable class out of box.
