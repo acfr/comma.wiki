@@ -1,12 +1,16 @@
 == caveats ==
-=== caveat 1: there is a point of tension between cygwin and the windows command line ===
+=== caveat 1: cygwin command line vs windows command line
+
+There is a point of tension between cygwin and the windows command line.
 
 A windows program (such as csv-paste) recognises absolute paths as "c:\etc", whereas cygwin recognises them as "/cygdrive/c/etc". When using bash scripts or the cygwin terminal, the output of native cygwin apps (e.g. pwd) are in cygwin form, but the input on the command line is expected in windows form. Use relative paths or properly converted absolute paths only. E.g.
  csv-paste "$(pwd)/file1.csv" "$(pwd)/file2.csv" #won't work in windows, but
  csv-paste "./file1.csv" "./file2.csv" #will work in windows and linux, and
  csv-paste "c:/file1.csv" "c:/file2.csv" #will work in windows
 
-=== caveat 2: text outputs from one script require line ending conversion for other scripts (why, yuk and sorry) ===
+=== caveat 2: text outputs from a script require line ending conversion ===
+
+Text outputs from one script require line ending conversion for other scripts (why, yuk and sorry)
 
 E.g.
  cat file.bin | head --bytes=$(csv-size t,3d) #won't work in windows, but
