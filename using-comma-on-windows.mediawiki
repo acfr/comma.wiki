@@ -1,5 +1,5 @@
 == caveats ==
-=== caveat 1: cygwin command line vs windows command line
+=== caveat 1: cygwin command line vs windows command line ===
 
 There is a point of tension between cygwin and the windows command line.
 
