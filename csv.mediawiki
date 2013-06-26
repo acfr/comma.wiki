@@ -124,6 +124,7 @@ Play back ascii csv data with the timestamp in the 3rd field:
 
 Play back ascii csv data with the timestamp in the 3rd field, where the fields are unsigned int, double, time,int:
  cat timestamped.bin | csv-play --fields=,,t --binary=ui,d,t,i
+* '''csv-analyse''': try to guess binary size (width) of data in unknown binary stream
 * '''csv-bin-cut''': similar to linux cut, but handles binary fixed-width data
 * '''csv-calc''': column-wise operations on csv files: min, max, mean, stderr, diameter, etc
 * '''csv-crc''': append/check/strip crc field
