@@ -91,6 +91,9 @@ Something like:
  sudo make install
 
 You should build comma 'out of source', meaning (as above) the build directory is not a subdirectory of the source.
+
+==== more details on building from source ====
+[[more details on building from source]]
 === Windows ===
 Use git, cmake [http://www.cmake.org/] and Visual Studio (VS9 and later should work). 
 
