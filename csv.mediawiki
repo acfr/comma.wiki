@@ -107,6 +107,10 @@ Assume now that the input has timestamp as the first field and that timestamp sh
  }
 The binary streams work in the same way, except you need to specify binary format in csv::options.
 See csv utilities and unit tests for more generic usage examples. See doxygen documentation for details.
+
+==== notes ====
+When using the standard input/output streams, the comma::csv streams rely on the standard C++ streams to not be synchronized with the standard C streams (i.e. <code>std::cin.sync_with_stdio( false );</code> is called upon construction). If all input/output operations in the program are performed through the comma::csv stream this should not be of any concern. However if there are also input/output operations performed directly on the stream (e.g. <code>std::getline( std::cin, str );</code> ), then <code>std::cin.sync_with_stdio( false );</code> is required in the program before any input/output operations are performed.
+
 == class overview ==
 * '''ascii<T>''': conversions between an ascii csv string and a class
 * '''binary<T>''': conversions between a binary fixed-width buffer and a class
