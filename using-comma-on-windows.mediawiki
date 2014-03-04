@@ -10,8 +10,14 @@ A windows program (such as csv-paste) recognises absolute paths as "c:\etc", whe
 
 === caveat 2: text outputs from a script require line ending conversion ===
 
-Text outputs from one script require line ending conversion for other scripts (why, yuk and sorry)
+Text outputs from one script require line ending conversion for other scripts
 
 E.g.
  cat file.bin | head --bytes=$(csv-size t,3d) #won't work in windows, but
  cat file.bin | head --bytes=$(csv-size t,3d | tr -d '\r\n') #will work in windows and linux.
+
+This is now apparently fully mitigated by adding the following two lines to your ~/.bashrc files in cygwin:
+ export SHELLOPTS
+ set -o igncr
+
+If you add these lines, you should no longer require the special "tr" conversion.
