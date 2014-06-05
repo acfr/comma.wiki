@@ -63,28 +63,31 @@ Assume, we have a structure foo with visiting traits defined (see [[visiting]] f
 For ASCII visiting:
  #include <comma/csv/ascii.h>
  #include "foo.h"
- // ...
- foo f;
+ 
+ int main( int ac, char** av )
  {
-     std::string s = "25,world,is,so,gloomy";
-     // ascii csv visitor for given csv fields
-     // the fields can be either flat: --fields=x,y,z
-     // or hierarchical, e.g: --fields=from/x,from/y,from/z,to/x,to/y,to/z
-     // where hierarchical fields can be collapsed, e.g: --fields=from,to means the same as above
-     comma::csv::ascii< foo > ascii( "index,,,,world" );
-     ascii.get( f, s );
-     std::cerr << f.index << std::endl; // prints: 25
-     std::cerr << f.world << std::endl; // prints: gloomy
-     f.index = 99;
-     ascii.put( f, s );
-     std::cerr << s << std::endl; // prints: 99,world,is,so,gloomy
- }
- {
-     std::string s = "88,world,is,so,happy";
-     comma::csv::ascii< foo > ascii( ",,,,happy" );
-     ascii.get( f, s );
-     std::cerr << f.index << std::endl; // still prints 99
-     std::cerr << f.world << std::endl; // prints: happy
+     foo f;
+     {
+         std::string s = "25,world,is,so,gloomy";
+         // ascii csv visitor for given csv fields
+         // the fields can be either flat: --fields=x,y,z
+         // or hierarchical, e.g: --fields=from/x,from/y,from/z,to/x,to/y,to/z
+         // where hierarchical fields can be collapsed, e.g: --fields=from,to means the same as above
+         comma::csv::ascii< foo > ascii( "index,,,,world" );
+         ascii.get( f, s );
+         std::cerr << f.index << std::endl; // prints: 25
+         std::cerr << f.world << std::endl; // prints: gloomy
+         f.index = 99;
+         ascii.put( f, s );
+         std::cerr << s << std::endl; // prints: 99,world,is,so,gloomy
+     }
+     {
+         std::string s = "88,world,is,so,happy";
+         comma::csv::ascii< foo > ascii( ",,,,happy" );
+         ascii.get( f, s );
+         std::cerr << f.index << std::endl; // still prints 99
+         std::cerr << f.world << std::endl; // prints: happy
+    }
  }
 ==== binary ====
 For binary, we need to specify not only fields, but also the binary format.
