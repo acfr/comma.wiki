@@ -27,7 +27,39 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
 === visiting ===
 There are two basic visitor facades: csv::ascii and csv::binary.
 ==== ascii ====
-Assume, we have a structure foo with visiting traits defined (see [[visiting]]).
+Assume, we have a structure foo with visiting traits defined (see [[visiting]] for details):
+ // an arbitrary structure
+ #include <comma/visiting/traits.h>
+ #include "hello.h"
+ struct foo 
+ {
+     struct hello_type hello;
+     std::string world;
+     int index;
+ }
+ 
+ // the only routine part: define how we visit foo in some header
+ // assume, hello.h contains traits definition for hello_type, same as below
+ namespace comma { namespace visiting {
+ template <> traits< foo >
+ {
+     // non-const visitor
+     template < typename K, typename V > void visit( const K& k, foo& f, V& v )
+     {
+         v.apply( "hello", f.hello );
+         v.apply( "world", f.world );
+         v.apply( "index", f.index );
+     }
+     // const visitor
+     template < typename K, typename V > void visit( const K& k, const foo& f, V& v )
+     {
+         v.apply( "hello", f.hello );
+         v.apply( "world", f.world );
+         v.apply( "index", f.index );
+     }
+ };
+ } }
+then:
  #include <comma/csv/ascii.h>
  #include "foo.h"
  // ...
