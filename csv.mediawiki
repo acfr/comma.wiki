@@ -24,16 +24,16 @@ Now, suppose, we have a log collected from this sensor and want to play it back:
  cat points.csv | csv-play --fields=t | points-to-cartesian --fields=,r,b,e | view-points --fields=,x,y,z,block,scalar
 
 == 5-minutes tutorial ==
+Try to copy the examples below into your source files, build and run them.
 === visiting ===
 There are two basic visitor facades: csv::ascii and csv::binary.
-==== ascii ====
+==== visiting traits ====
 Assume, we have a structure foo with visiting traits defined (see [[visiting]] for details):
  // an arbitrary structure
  #include <comma/visiting/traits.h>
- #include "hello.h"
  struct foo 
  {
-     struct hello_type hello;
+     std::string hello;
      std::string world;
      int index;
  }
@@ -59,7 +59,8 @@ Assume, we have a structure foo with visiting traits defined (see [[visiting]] f
      }
  };
  } }
-then:
+==== ascii ====
+For ASCII visiting:
  #include <comma/csv/ascii.h>
  #include "foo.h"
  // ...
