@@ -29,8 +29,9 @@ Try to copy the examples below into your source files, build and run them.
 There are two basic visitor facades: csv::ascii and csv::binary.
 ==== visiting traits ====
 Assume, we have a structure foo with visiting traits defined (see [[visiting]] for details):
+ 
  // an arbitrary structure
- \#include <comma/visiting/traits.h>
+ #include <comma/visiting/traits.h>
  struct foo 
  {
      std::string hello;
@@ -61,8 +62,9 @@ Assume, we have a structure foo with visiting traits defined (see [[visiting]] f
  } }
 ==== ascii ====
 For ASCII visiting:
- \#include <comma/csv/ascii.h>
- \#include "foo.h"
+ 
+ #include <comma/csv/ascii.h>
+ #include "foo.h"
  
  int main( int ac, char** av )
  {
