@@ -1,10 +1,6 @@
 Comma provides a set of tools to simplify common tasks in shell programming:
-* parsing command line
-* measuring application performance
-* running test suites
-* handling signals
 
-== command-line arguments ==
+== Parsing command-line arguments ==
 
 To use, include a line <code>source comma-application-util</code> in your script. Provide a function that describes your command-line options, ''e.g.''
 
@@ -23,7 +19,80 @@ Then use as:
 
 The line above will create variables <code>options_help</code>, <code>options_config</code>, <code>options_db_name</code>. Check for the presence of a specific option as <code>comma_options_has --help $@ && do_something</code>. The configuration file is mandatory, the db-name is optional (enclosed in []).
 
-== measuring run-time ==
+== Measuring run-time ==
 
 Wrap the call to your function as <code>comma_progress_named <file> <name> <command> <args></code>. Here
 ''file'' is the file where timestamps are written before and after executing user-provided ''command'' with ''args''. The argument ''name'' is an arbitrary name of user's choice that will be put in the file to distinguish this entry from other time measurements stored in the same file. Finally, at the end of the run, invoke <code>cat ''file'' | comma-progress --elapsed</code> to obtain the summary. Statistics is stored in CSV format. Use <code>comma-stats</code> to convert path-value summary statistics accumulated by <code>comma_progress_named</code> calls to CSV format and optionally produce its plots in PDF.
+
+== Automating test suites ==
+
+Assume there is a set of scripts or programs that implement some tests. To run all these tests in one command (not at once), use <code>comma-test-run</code>. This script finds subdirectories containing the files called ''test'', ''input'' or ''expected''. Execute ''test'', then either:
+* if ''expected'' exists, compare its contents to the output of ''test'' (in "path=value" format)
+* otherwise the success of the test depends on the exit status of the ''test'' script or program.
+
+File ''input'', if exists, is fed to the <code>stdin</code> of the ''test'' script/program.
+
+If there is an ''input'' or ''expected'' file but no ''test'' in the same directory, the ''test'' script in the closest parent directory is used. If there is a ''test'' by itself with no ''input'' or ''expected'' file, it is only executed if there is no subdirectory containing ''input'', ''expected'' or ''test''.
+
+The ''comma-test-run'' returns 0 if all tests succeed, or non-zero if any of the tests fail.
+
+Options:
+* <code>--help,-h</code>; show help (mostly corresponding to this text)
+* <code>--debug</code>; much more debug output
+* <code>--quiet,-q</code>; minimize output
+* <code>--until-first-failure,-f</code>; exit after the first failure (works only when tests run serially)
+* <code>--path=[<dir>]</code>; data-storage directory for tests, default: none, let the tests define it
+* <code>--parallel</code>; run tests in parallel
+* <code>--max-parallel=[<N>]</code>; run up to N tests in parallel; default: 8
+* <code>--max-memory-shared=[<N>]</code>; limit on shared memory, in MB; default: 8192
+* <code>--max-wait=[<time>]</code>; maximal time to wait for available CPUs before failing a test, default: forever
+
+To disable tests in a directory and all its subdirectories, create an empty file named ''disabled'' in that directory.
+
+=== to run tests in parallel ===
+Parallel/serial execution is subject to the following rules:
+* If none of ''--parallel'' and ''--max-parallel'' options is given, tests are run sequentially. This is the default.
+* If ''--max-parallel'' is given, e.g., as in ''--max-parallel=4'', up to 4 tests are run at once; but see below for load-balancing.
+* If ''--parallel'' is given without ''--max-parallel'', the script attempts to use as many CPUs/cores as are available on the system. This is currently not recommended for resource-heavy tests as explained below.
+
+=== to load-balance and/or serialize tests ===
+To describe a resourse-heavy test, create a file named ''config'' in the test directory and specify the number of CPUs and the amount of shared memory to be used by the test; may also specify 'serial="true"' to serialize the test.
+
+Examples of config files:
+
+ resources/cpus=4
+ resources/memory/shared=3200
+
+Will not run until at least 4 or all CPUs (out of ''--max-parallel'' number) are available. Will not run until 3200 MB of shared memory (counted out of ''--max-memory-shared'' total) is available.
+
+ resources/serial="true"
+
+Will run only when no other test is running.
+
+=== quick tutorial ===
+ mkdir success
+ echo "hello=\"world\"" > success/input
+ echo "hello=\"world\"" > success/expected
+ echo "cat" > success/test
+ chmod +x success/test
+
+ comma-test-run
+
+ mkdir failure
+ echo "hello=\"world\"" > failure/input
+ echo "hello=\"moon\"" > failure/expected
+ echo "cat" > failure/test
+ chmod +x failure/test
+
+ comma-test-run
+
+== Handling signals ==
+
+Basic usage:
+ source comma-application-util
+ comma_trap clean_up SIGTERM SIGINT SIGQUIT --name=$name
+
+Here <code>clean_up</code> is some function that does clean-up activity when the script is interrupted by a signal. The <code>name</code> variable gives the name of the script that may be used (e.g., printed) in the signal-handler. Other options are:
+* <code>[--exit[=]<exit code>]</code>
+* <code>[--kill-children|--no-kill-children|--kill-recursive]</code>
+They control which exit code to return after the signal handler is done and what has to be done with child processes of the main script (default is ''--kill-recursive'' to terminate all).
