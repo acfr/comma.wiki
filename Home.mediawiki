@@ -38,6 +38,7 @@ Other libraries:
 * <b>[[packed]]</b>: classes for easy definition of communication protocol packets
 * <b>string</b>: split, join, and other minor string utilities
 * <b>xpath</b>: class for xpaths like "/hello/world", "a.b.c[3].d" and operations on them
+* <b>[[shell scripts]]</b>: a set of shell utilities to simplify scripting tasks such as parsing command line, handling signals, and running tests.
 
 See the doxygen documentation for more: [http://acfr.github.com/comma]
 
