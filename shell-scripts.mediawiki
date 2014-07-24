@@ -8,14 +8,14 @@ Comma provides a set of tools to simplify common tasks in shell programming:
 
 To use, include a line `source comma-application-util` in your script. Provide a function that describes your command-line options, _e.g._
 
-function description()
+`function description()
 {
     cat <<EOF
 --help,-h; show this help
 --config,-c=<file>; config file (mandatory)
 --db-name,-d=[<dbname>]; overwrites the configuration database name
 EOF
-}
+}`
 
 Then use as:
 
