@@ -196,17 +196,13 @@ Coordinated resource usage shall implement the following pattern:
 
 ==== Initialize ====
 
-===== initialize the ''resource limits'' file =====
-
-: E.g., one may use the convenience function <code>comma_total_system_resources</code> that measures and prints the total resources available on the system:
+:* initialize the ''resource limits'' file; E.g., one may use the convenience function <code>comma_total_system_resources</code> that measures and prints the total resources available on the system:
  comma_total_system_resources | name-value-convert --from path-value --to json > limits.json
 : The user may as well manually create a JSON file with the resource descriptors relevant for her problem, such as the counter of various robots, network interfaces, disk space, etc. This tutorial assumes the name ''limits.json'' for this file.
-===== initialize the ''resource counter'' file =====
-: To create a counter file that matches the limits file create at the previous step, one may 
+:* initialize the ''resource counter'' file; To create a counter file that matches the limits file create at the previous step, one may 
  cat limits.json | name-value-convert --from json --to path-value | comma_initialize_resources counter.json
 : The newly-created ''counter.json'' will have the same resources entries as the ''limits.json'' file. This tutorial assumes that the counter is named ''counter.json''.
-===== create a lock file =====
-: Assuming you are going to use <code>comma_locked</code> synchronization, just
+:* create a lock file; Assuming you are going to use <code>comma_locked</code> synchronization, just
  touch lock
 : Below we assume that the lock file is simply called ''lock''.
 
@@ -220,19 +216,20 @@ Whenever a user needs to acquire some of the managed resources, it shall generat
  while some_terminating_condition ; do
    outcome=$( comma_locked lock comma_acquire_resources request.json counter.json limits.json $id )
 This command checks if sufficient resources are still available to satisfy the request (roughly, this is equivalent to the mathematical statement counter + request <= limits) and if anyone else (or ourselves) is already waiting for resources:
-# If the resource request alone exceeds the resource limits, the ''request.json'' file is overwritten with the maximal resource settings taken from the ''limits.json'' file.
-# If resources are available ''and'' either no other user is waiting for the resources or this user id is the first in the queue waiting for resources, the function above increments the counter file and returns with the exit status of 0 (success). The user id is appended to the ''users'' list stored in the resource counter. If the user was waiting (its id was in the queue), the user id is removed from the queue.
+* If the resource request alone exceeds the resource limits, the ''request.json'' file is overwritten with the maximal resource settings taken from the ''limits.json'' file.
+* If resources are available ''and'' either no other user is waiting for the resources or this user id is the first in the queue waiting for resources, the function above increments the counter file and returns with the exit status of 0 (success). The user id is appended to the ''users'' list stored in the resource counter. If the user was waiting (its id was in the queue), the user id is removed from the queue.
    if [[ $? == 0 ]] ; then
      # run your activity
      ...
-## Once done, marked resources as available again:
+* Once done, marked resources as available again:
      comma_locked lock comma_release_resources request.json counter.json $id
      break # all done, may go to the next task out of the resource-waiting loop
    fi
-#: If anyone is already waiting for resources, the <code>acquire_resources</code> call returns 1 (failure). The user id is appended to the waiting queue. The command output the word ''wait'' to standard output (therefore, the <code>outcome</code> variable above would have the value ''wait''.
-#: It is assumed that the user is well behaved and would wait:
+* If anyone is already waiting for resources, the <code>acquire_resources</code> call above returns 1 (failure). The user id is appended to the waiting queue. The command output the word ''wait'' to standard output (therefore, the <code>outcome</code> variable above would have the value ''wait''.
+* It is assumed that the user is well behaved and would wait:
    if [[ "$outcome" == "wait" ]] ; then
      sleep some_time
-     continue
+     continue # will try to acquire resources again
    fi
  done # and of the resource-waiting loop
+This general usage pattern can be further customized for a particular application.
