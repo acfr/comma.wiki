@@ -113,3 +113,41 @@ Here <code>clean_up</code> is some function that does clean-up activity when the
 * <code>[--exit[=]<exit code>]</code>
 * <code>[--kill-children|--no-kill-children|--kill-recursive]</code>
 They control which exit code to return after the signal handler is done and what has to be done with child processes of the main script (default is ''--kill-recursive'' to terminate all).
+
+== Coordinating resource usage ==
+
+Assume that you have to run several processes that either heavily use limited system resources (e.g., shared memory) or use an exclusive resource (a device attached to the system). Generally speaking, you may want to run multiple potential users of these resources, but need to coordinate resource access.
+
+The script <code>comma-resources-util</code> provides a set of convenience shell functions to allow external coordination of resource usage across multiple user processes. The main functions are:
+comma_initialize_resources
+comma_acquire_resources
+comma_release_resources
+comma_total_system_resources
+These functions operate on resource descriptions stored in a JSON-formatted file. The most important file is the resource counter file which looks like:
+<code>{
+    "resources":
+    {
+        "cpus": "0",
+        "memory":
+        {
+            "main": "0",
+            "shared": "0"
+        },
+        "serial": "0"
+    },
+    "processes":
+    {
+        "queue": "[]",
+        "users": "[]"
+    }
+}
+</code>
+The exact sections under the ''resources'' path may differ in your case. E.g., you may have entries like
+<code>
+"robots":
+{
+    "beatle": "1",
+    "ant": "100"
+}
+</code>
+if you have two types of robots, one unique and the other in multiple replicas.
