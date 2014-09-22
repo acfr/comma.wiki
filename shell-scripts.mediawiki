@@ -119,35 +119,60 @@ They control which exit code to return after the signal handler is done and what
 Assume that you have to run several processes that either heavily use limited system resources (e.g., shared memory) or use an exclusive resource (a device attached to the system). Generally speaking, you may want to run multiple potential users of these resources, but need to coordinate resource access.
 
 The script <code>comma-resources-util</code> provides a set of convenience shell functions to allow external coordination of resource usage across multiple user processes. The main functions are:
-comma_initialize_resources
-comma_acquire_resources
-comma_release_resources
-comma_total_system_resources
-These functions operate on resource descriptions stored in a JSON-formatted file. The most important file is the resource counter file which looks like:
-<code>{
-    "resources":
-    {
-        "cpus": "0",
-        "memory":
-        {
-            "main": "0",
-            "shared": "0"
-        },
-        "serial": "0"
-    },
-    "processes":
-    {
-        "queue": "[]",
-        "users": "[]"
-    }
-}
-</code>
+* <code>comma_initialize_resources</code>
+* <code>comma_acquire_resources</code>
+* <code>comma_release_resources</code>
+* <code>comma_total_system_resources</code>
+These functions operate on resource descriptions stored in JSON-formatted files:
+* the ''resource counter'' file that looks like:
+ {
+     "resources":
+     {
+         "cpus": "0",
+         "memory":
+         {
+             "main": "0",
+             "shared": "0"
+         },
+         "serial": "0"
+     },
+     "processes":
+     {
+         "queue": "[]",
+         "users": "[]"
+     }
+ }
 The exact sections under the ''resources'' path may differ in your case. E.g., you may have entries like
-<code>
-"robots":
-{
-    "beatle": "1",
-    "ant": "100"
-}
-</code>
-if you have two types of robots, one unique and the other in multiple replicas.
+ "robots":
+ {
+     "beatle": "1",
+     "ant": "100"
+ }
+if you have two types of robots, one unique and the other in multiple replicas. The specific resources names do not matter as long as they are used consistently in all the input files and are expressed as either integer or as boolean values. Booleans are essentially used as integers with the range of [0, 1]. Floating point values are not advised. They may work, but sooner or later may fail due to round off errors that may cause counters never returning to zeros and similar issues. The entries under the ''processes'' path are the lists of current resource users (empty on initialization) and the queue of users waiting for the resources (also empty on start). The counter file is generated once before any resource use and shall be initialized to zeros; <code>comma_initialize_resources</code> function produces such a file for the most commonly use resource types (shown above).
+* the ''resource limits'' file that looks like:
+ {
+     "resources":
+     {
+         "cpus": "8",
+         "memory":
+         {
+             "main": "16768479232",
+             "shared": "8384237568"
+         },
+         "serial": "true"
+     }
+ }
+This file describes the maximal resources that can be allocated by all users together. The ''serial'' entry is an example of a unique resource, only one user may occupy it at a time.
+* the ''resource request'' file that looks like:
+ {
+     "resources":
+     {
+         "cpus": "2",
+         "memory":
+         {
+             "main": "1600000",
+             "shared": "800000"
+         }
+     }
+ }
+This file describes the intended resource usage by the user.
