@@ -213,9 +213,9 @@ Each user is an independent process that has some unique id, whic can be a proce
 ==== Coordinate resource usage ====
 
 Whenever a user needs to acquire some of the managed resources, it shall generate a resource request file (called ''request.json'' below) in the format described above. Then the user shall wrap its resource allocation in the following sequence of calls, typically done in a loop:
- while some_terminating_condition ; do
+ while true ; do
    outcome=$( comma_locked lock comma_acquire_resources request.json counter.json limits.json $id )
-This command checks if sufficient resources are still available to satisfy the request (roughly, this is equivalent to the mathematical statement counter + request <= limits) and if anyone else (or ourselves) is already waiting for resources:
+This command checks if sufficient resources are still available to satisfy the request (roughly, this is equivalent to the mathematical statement counter + request &lt;= limits) and if anyone else (or ourselves) is already waiting for resources:
 * If the resource request alone exceeds the resource limits, the ''request.json'' file is overwritten with the maximal resource settings taken from the ''limits.json'' file.
 * If resources are available ''and'' either no other user is waiting for the resources or this user id is the first in the queue waiting for resources, the function above increments the counter file and returns with the exit status of 0 (success). The user id is appended to the ''users'' list stored in the resource counter. If the user was waiting (its id was in the queue), the user id is removed from the queue.
    if [[ $? == 0 ]] ; then
@@ -232,4 +232,4 @@ This command checks if sufficient resources are still available to satisfy the r
      continue # will try to acquire resources again
    fi
  done # and of the resource-waiting loop
-This general usage pattern can be further customized for a particular application.
+Note that the request is considered to exceed the limits only if one of the limits is exceeded, e.g., we ask for more CPUs than are available in total, even if we ask for little (or no) memory. In this case, the scripts optimistically allow resource acquisition hoping that users know what they are doing.
