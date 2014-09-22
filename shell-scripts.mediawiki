@@ -124,7 +124,12 @@ The script <code>comma-resources-util</code> provides a set of convenience shell
 * <code>comma_release_resources</code>
 * <code>comma_total_system_resources</code>
 
-These functions operate on resource descriptions stored in JSON-formatted files.
+These functions operate on resource descriptions stored in JSON-formatted files. The scripts do not allocate any resources as such, that is done directly by the resource users. Instead, the script help the users to coordinate resource allocation along the lines of:
+# user 1 pen-marks some resource as being in use
+# user 2 wants to use the same resource, but sees it as occupied; user 2 waits
+# user 1 releases the resource
+# user 2 may now proceed
+This coordination is '''cooperative'''. It is assumed that in the above example user 2 explicitly volunteers to wait until the resource is available. There is no enforcement of this rule.
 
 === Resource descriptions ===
 
@@ -147,13 +152,13 @@ Resource coordination involves the use of four files:
          "users": "[]"
      }
  }
-The exact sections under the ''resources'' path may differ in your case. E.g., you may have entries like
+: The exact sections under the ''resources'' path may differ in your case. E.g., you may have entries like
  "robots":
  {
      "beatle": "1",
      "ant": "100"
  }
-if you have two types of robots, one unique and the other in multiple replicas. The specific resources names do not matter as long as they are used consistently in all the input files and are expressed as either integer or as boolean values. Booleans are essentially used as integers with the range of 0, 1. Floating point values are not advised. They may work, but sooner or later may fail due to round off errors that may cause counters never returning to zeros and similar issues. The entries under the ''processes'' path are the lists of current resource users (empty on initialization) and the queue of users waiting for the resources (also empty on start). The counter file is generated once before any resource use and shall be initialized to zeros; <code>comma_initialize_resources</code> function produces such a file for the most commonly use resource types (shown above). The resource counter is read and written by all the resource-management utilities described here.
+: if you have two types of robots, one unique and the other in multiple replicas. The specific resources names do not matter as long as they are used consistently in all the input files and are expressed as either integer or as boolean values. Booleans are essentially used as integers with the range of 0, 1. Floating point values are not advised. They may work, but sooner or later may fail due to round off errors that may cause counters never returning to zeros and similar issues. The entries under the ''processes'' path are the lists of current resource users (empty on initialization) and the queue of users waiting for the resources (also empty on start). The counter file is generated once before any resource use and shall be initialized to zeros; <code>comma_initialize_resources</code> function produces such a file for the most commonly use resource types (shown above). The resource counter is read and written by all the resource-management utilities described here.
 * the ''resource limits'' file that looks like:
  {
      "resources":
@@ -167,7 +172,7 @@ if you have two types of robots, one unique and the other in multiple replicas. 
          "serial": "true"
      }
  }
-This file describes the maximal resources that can be allocated by all users together. The ''serial'' entry is an example of a unique resource, only one user may occupy it at a time. This file is read-only, it is never changed by the resource-management functions.
+: This file describes the maximal resources that can be allocated by all users together. The ''serial'' entry is an example of a unique resource, only one user may occupy it at a time. This file is read-only, it is never changed by the resource-management functions.
 * the ''resource request'' file that looks like:
  {
      "resources":
@@ -180,23 +185,49 @@ This file describes the maximal resources that can be allocated by all users tog
          }
      }
  }
-This file describes the intended resource usage by the user. An instance is created for each new request for resource acquisition. This file can be overwritten by the resource-management utilities as described below. It is critical to use the same file (name) when acquiring and releasing the resources so that the counters are incremented and decremented by the same values.
+: This file describes the intended resource usage by the user. An instance is created for each new request for resource acquisition. This file can be overwritten by the resource-management utilities as described below. It is critical to use the same file (name) when acquiring and releasing the resources so that the counters are incremented and decremented by the same values.
 * the ''resource lock'' file; as the resources can be requested and releases from multiple user processes running in parallel independently on each other, it is important to provide synchronization between parallel accesses to the resource counter file. The script <code>comma_sync</code> provides a convenience function <code>comma_locked</code> that allows access serialization through <code>flock</code> (1) mechanism. The usage is like:
  comma_locked resource-lock-file comma_acquire_resources <arguments>
-Here ''resource-lock-file'' is an arbitrary file provided by the user. The file will be overwritten on access (it stays empty, the file contents is never used). The use of <code>comma_locked</code> is not mandatory and the user may provide her own implementation for serializing all access to the resource counter file.
+: Here ''resource-lock-file'' is an arbitrary file provided by the user. The file will be overwritten on access (it stays empty, the file contents is never used). The use of <code>comma_locked</code> is not mandatory and the user may provide her own implementation for serializing all access to the resource counter file.
 
 === Resource management ===
 
 Coordinated resource usage shall implement the following pattern:
 
-==== initialize the ''resource limits'' file ====
+==== Initializations ====
 
-E.g., one may use the convenience function <code>comma_total_system_resources</code> that measures and prints the total resources available on the system:
+# initialize the ''resource limits'' file
+: E.g., one may use the convenience function <code>comma_total_system_resources</code> that measures and prints the total resources available on the system:
  comma_total_system_resources | name-value-convert --from path-value --to json > limits.json
-The user may as well manually create a JSON file with the resource descriptors relevant for her problem, such as the counter of various robots, network interfaces, disk space, etc.
-
-==== initialize the ''resource counter'' file ====
-
-To create a counter file that matches the limits file create at the previous step, one may 
+: The user may as well manually create a JSON file with the resource descriptors relevant for her problem, such as the counter of various robots, network interfaces, disk space, etc. This tutorial assumes the name ''limits.json'' for this file.
+# initialize the ''resource counter'' file
+: To create a counter file that matches the limits file create at the previous step, one may 
  cat limits.json | name-value-convert --from json --to path-value | comma_initialize_resources counter.json
-The newly-created ''counter.json'' will have the same resources entries as the ''limits.json'' file.
+: The newly-created ''counter.json'' will have the same resources entries as the ''limits.json'' file. This tutorial assumes that the counter is named ''counter.json''.
+# create a lock file
+: Assuming you are going to use <code>comma_locked</code> synchronization, just
+ touch lock
+: Below we assume that the lock file is simply called ''lock''.
+
+==== Run the resource users ====
+
+Each user is an independent process that has some unique id, whic can be a process ID, or just a counter, such as worker number; ids are assumed to be integers; below the variable <code>$id</code> is used as the unique user id. All the users must use the same resource limits and counter files, and the same lock file (if <code>comma_locked</code> is used). Whenever a user needs to acquire some of the managed resources, it shall generate a resource request file (called ''request.json'' below) in the format described above. Then the user shall wrap its resource allocation in the following sequence of calls, typically done in a loop:
+ while some_terminating_condition ; do
+   outcome=$( comma_locked lock comma_acquire_resources request.json counter.json limits.json $id )
+This command checks if sufficient resources are still available to satisfy the request (roughly, this is equivalent to the mathematical statement counter + request <= limits) and if anyone else (or ourselves) is already waiting for resources:
+# If the resource request alone exceeds the resource limits, the ''request.json'' file is overwritten with the maximal resource settings taken from the ''limits.json'' file.
+# If resources are available ''and'' either no other user is waiting for the resources or this user id is the first in the queue waiting for resources, the function above increments the counter file and returns with the exit status of 0 (success). The user id is appended to the ''users'' list stored in the resource counter. If the user was waiting (its id was in the queue), the user id is removed from the queue.
+   if [[ $? == 0 ]] ; then
+     # run your activity
+     ...
+Once done, marked resources as available again:
+     comma_locked lock comma_release_resources request.json counter.json $id
+     break # all done, may go to the next task out of the resource-waiting loop
+   fi
+# If anyone is already waiting for resources, the <code>acquire_resources</code> call returns 1 (failure). The user id is appended to the waiting queue. The command output the word ''wait'' to standard output (therefore, the <code>outcome</code> variable above would have the value ''wait''.
+# It is assumed that the user is well behaved and would wait:
+   if [[ "$outcome" == "wait" ]] ; then
+     sleep some_time
+     continue
+   fi
+ done # and of the resource-waiting loop
