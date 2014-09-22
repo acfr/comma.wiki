@@ -123,7 +123,12 @@ The script <code>comma-resources-util</code> provides a set of convenience shell
 * <code>comma_acquire_resources</code>
 * <code>comma_release_resources</code>
 * <code>comma_total_system_resources</code>
-These functions operate on resource descriptions stored in JSON-formatted files:
+
+These functions operate on resource descriptions stored in JSON-formatted files.
+
+=== Resource descriptions ===
+
+Resource coordination involves the use of four files:
 * the ''resource counter'' file that looks like:
  {
      "resources":
@@ -148,7 +153,7 @@ The exact sections under the ''resources'' path may differ in your case. E.g., y
      "beatle": "1",
      "ant": "100"
  }
-if you have two types of robots, one unique and the other in multiple replicas. The specific resources names do not matter as long as they are used consistently in all the input files and are expressed as either integer or as boolean values. Booleans are essentially used as integers with the range of 0, 1. Floating point values are not advised. They may work, but sooner or later may fail due to round off errors that may cause counters never returning to zeros and similar issues. The entries under the ''processes'' path are the lists of current resource users (empty on initialization) and the queue of users waiting for the resources (also empty on start). The counter file is generated once before any resource use and shall be initialized to zeros; <code>comma_initialize_resources</code> function produces such a file for the most commonly use resource types (shown above).
+if you have two types of robots, one unique and the other in multiple replicas. The specific resources names do not matter as long as they are used consistently in all the input files and are expressed as either integer or as boolean values. Booleans are essentially used as integers with the range of 0, 1. Floating point values are not advised. They may work, but sooner or later may fail due to round off errors that may cause counters never returning to zeros and similar issues. The entries under the ''processes'' path are the lists of current resource users (empty on initialization) and the queue of users waiting for the resources (also empty on start). The counter file is generated once before any resource use and shall be initialized to zeros; <code>comma_initialize_resources</code> function produces such a file for the most commonly use resource types (shown above). The resource counter is read and written by all the resource-management utilities described here.
 * the ''resource limits'' file that looks like:
  {
      "resources":
@@ -162,7 +167,7 @@ if you have two types of robots, one unique and the other in multiple replicas. 
          "serial": "true"
      }
  }
-This file describes the maximal resources that can be allocated by all users together. The ''serial'' entry is an example of a unique resource, only one user may occupy it at a time.
+This file describes the maximal resources that can be allocated by all users together. The ''serial'' entry is an example of a unique resource, only one user may occupy it at a time. This file is read-only, it is never changed by the resource-management functions.
 * the ''resource request'' file that looks like:
  {
      "resources":
@@ -175,4 +180,23 @@ This file describes the maximal resources that can be allocated by all users tog
          }
      }
  }
-This file describes the intended resource usage by the user.
+This file describes the intended resource usage by the user. An instance is created for each new request for resource acquisition. This file can be overwritten by the resource-management utilities as described below. It is critical to use the same file (name) when acquiring and releasing the resources so that the counters are incremented and decremented by the same values.
+* the ''resource lock'' file; as the resources can be requested and releases from multiple user processes running in parallel independently on each other, it is important to provide synchronization between parallel accesses to the resource counter file. The script <code>comma_sync</code> provides a convenience function <code>comma_locked</code> that allows access serialization through <code>flock</code> (1) mechanism. The usage is like:
+ comma_locked resource-lock-file comma_acquire_resources <arguments>
+Here ''resource-lock-file'' is an arbitrary file provided by the user. The file will be overwritten on access (it stays empty, the file contents is never used). The use of <code>comma_locked</code> is not mandatory and the user may provide her own implementation for serializing all access to the resource counter file.
+
+=== Resource management ===
+
+Coordinated resource usage shall implement the following pattern:
+
+==== initialize the ''resource limits'' file ====
+
+E.g., one may use the convenience function <code>comma_total_system_resources</code> that measures and prints the total resources available on the system:
+ comma_total_system_resources | name-value-convert --from path-value --to json > limits.json
+The user may as well manually create a JSON file with the resource descriptors relevant for her problem, such as the counter of various robots, network interfaces, disk space, etc.
+
+==== initialize the ''resource counter'' file ====
+
+To create a counter file that matches the limits file create at the previous step, one may 
+ cat limits.json | name-value-convert --from json --to path-value | comma_initialize_resources counter.json
+The newly-created ''counter.json'' will have the same resources entries as the ''limits.json'' file.
