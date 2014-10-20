@@ -169,9 +169,11 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-analyse''': try to guess binary size (width) of data in unknown binary stream
 * '''csv-bin-cut''': similar to linux cut, but handles binary fixed-width data
 * '''csv-calc''': column-wise operations on csv files: min, max, mean, stderr, diameter, etc
+* '''csv-cast''': take binary in given format, output binary in another format
 * '''csv-crc''': append/check/strip crc field
 * '''csv-fields''': convert comma-separated fields to field numbers (to combine with utilities like '''cut''')
 * '''csv-from-bin''': take binary in given format, output ascii csv
+* '''csv-interval''': take intervals and separates them at points of overlap
 * '''csv-join''': join two csv streams by one or more fields
 * '''csv-make-blocks''': add block size column according to given rules
 * '''csv-paste''': same as linux paste, but works on ascii, binary, and constants
