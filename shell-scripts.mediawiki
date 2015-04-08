@@ -117,15 +117,13 @@ The ''comma_execute_and_wait'' is a convenience wrapper for resolving such issue
   comma_execute_and_wait "find /hay/drive -name needle"
   comma_execute_and_wait "bash -c my_long_function arg1 arg2"
 
-The immediate termination is achieved by running the given command in a separate process group and setting up a custom trap to terminate that group. (As a special usage mode "''comma_execute_and_wait --process''" may run the given command as a process, not a process group; but then the command shall handle signals intelligently by itself.) If given multiple commands, ''comma_execute_and_wait'' will start them all on then background and wait until all are done. The default overall exit status is success if all commands succeeded. This can be changed by "''--any''" option: the status would be a success if at least one command succeeded.
-
-Finally, on exit, ''comma_execute_and_wait'' restores the earlier-set traps. If it is terminated by a signal, it restores traps and then sends the signal to itself possibly triggering one of the newly-restored traps.
-
-More usage examples:
+The immediate termination is achieved by running the given command in a separate process group and setting up a custom trap to terminate that group. (As a special usage mode "''comma_execute_and_wait --process''" may run the given command as a process, not a process group; but then the command shall handle signals intelligently by itself.) If given multiple commands, ''comma_execute_and_wait'' will start them all on then background and wait until all are done. The default overall exit status is success if all commands succeeded. This can be changed by "''--any''" option: the status would be a success if at least one command succeeded:
   comma_execute_and_wait --any "find /hay/drive1 -name needle" "find /hay/drive2 -name needle"
   success=$?   # is 0 if at least one find was successful
 
-Note that any shell function to be invoked under ''comma_execute_and_wait'' shall be ''export -f''-ed. Similarly, all environment variables to be used inside that function / script shall be ''export''-ed.
+Finally, on exit, ''comma_execute_and_wait'' restores the earlier-set traps. If it is terminated by a signal, it restores traps and then sends the signal to itself possibly triggering one of the newly-restored traps.
+
+Note that any shell function to be invoked under ''comma_execute_and_wait'' shall be ''export -f''-ed. Similarly, all environment variables to be used inside that function / script shall be ''export''-ed. See the comments in ''comma-application-util'' for description of all ''comma_execute_and_wait'' capabilities and features.
 
 '''For now do not use the utilities described below.''' Serious issues have been uncovered in <code>comma_trap</code> with missing (leaking) processes that are not terminated. Use ''comma_execute_and_wait'' described above, or manually use ''setsid'' (1) or ''timeout'' (1) routines in combination with normal ''bash'' <code>trap</code>s.
 
