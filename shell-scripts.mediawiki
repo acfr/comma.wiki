@@ -101,7 +101,7 @@ Will run only when no other test is running.
 
  comma-test-run
 
-=== Automating resources management ===
+=== to automate resources management ===
 
 Comma provided a script for semi-automatic generation of resources configuration files. First, run a test stand-alone instructing ''comma-test-run'' to accumulate system load data:
  comma-test-run --estimate-resources
