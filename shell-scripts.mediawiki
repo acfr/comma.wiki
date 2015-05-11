@@ -101,6 +101,19 @@ Will run only when no other test is running.
 
  comma-test-run
 
+=== Automating resources management ===
+
+Comma provided a script for semi-automatic generation of resources configuration files. First, run a test stand-alone instructing ''comma-test-run'' to accumulate system load data:
+ comma-test-run --estimate-resources
+
+The ''--estimate-resources'' option instructs ''comma-test-run'' to start ''comma-top'' on the background before running the actual tests. The accumulated measurements of CPU and memory utilization would be stored in ''output/performance.csv'' file (note that if the test is too short, this file may be empty; likely, such short tests do not need any resources management after all). Obviously, this run of the test shall be done on an otherwise unloaded system handling a minimal number of other tasks.
+
+Once the performance measurements have been accumulated, run the auxiliary script ''comma-test-resources''. It shall be invoked in the same test directory (or can read the name of the test directory or multiple directories on standard input) and has two usage modes:
+* recommend: calculates the difference between minimal and maximal memory usages (and minimal and mean CPU usage) during the time of the test; these differences are attributed to the extra load cause by the test and printed to standard output in the format of a resources configuration (user can re-direct this output straight into a file)
+* analyse: compares the output of 'recommend' step above with an existing configuration file, if any; gives opinion on tuning the configuration file; if no file exists, just recommends to create it if resources usage is significant.
+
+By default, ''comma-test-resources'' ignores resources usage below certain thresholds. See ''--help'' for the list of options that change these settings.
+
 == Handling signals ==
 
 Comma provides a shell function ''comma_execute_and_wait'' for automating the common usage pattern:
