@@ -181,6 +181,7 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-quote''': take csv string, quote/unquote anything that is not a number (useful for scripting)
 * '''csv-select''': output only rows that match given constraints
 * '''csv-size''': take binary format, output record size (e.g. csv-size t,d,ui will output 20)
+* '''csv-sort''': sort csv files by one or more fields
 * '''csv-split''': split input by timestamp or other field
 * '''csv-select''': output only rows that match the constraints on specific columns (todo: define a simple grammar for command-line boolean expressions)
 * '''csv-shuffle''': append, remove, swap csv columns
