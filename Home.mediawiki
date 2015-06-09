@@ -30,7 +30,7 @@ Libraries implementing the core concepts:
 Other libraries:
 * <b>application</b>: helper classes: command line options, simple signal handlers
 * <b>base</b>: integral type definitions, exceptions
-* <b>bash</b>: bash utilities for parsing command line, process handling, bash variable manipulations, etc
+* <b>[[bash | shell scripts]]</b>: bash utilities for parsing command line, process handling, bash variable manipulations, etc
 * <b>containers</b>: cyclic buffer, etc
 * <b>[[dispatch]]</b>: generic double dispath
 * <b>[[io]]</b>: helper classes and utilities for socket streams, files streams, data publishing, etc
