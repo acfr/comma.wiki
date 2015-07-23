@@ -42,7 +42,7 @@ Assume, we have a structure foo with visiting traits defined (see [[visiting]] f
  // the only routine part: define how we visit foo in some header
  // assume, hello.h contains traits definition for hello_type, same as below
  namespace comma { namespace visiting {
- template <> traits< foo >
+ template <> struct traits< foo >
  {
      // non-const visitor
      template < typename K, typename V > void visit( const K& k, foo& f, V& v )
