@@ -45,14 +45,14 @@ Assume, we have a structure foo with visiting traits defined (see [[visiting]] f
  template <> struct traits< foo >
  {
      // non-const visitor
-     template < typename K, typename V > void visit( const K& k, foo& f, V& v )
+     template < typename K, typename V > static void visit( const K& k, foo& f, V& v )
      {
          v.apply( "hello", f.hello );
          v.apply( "world", f.world );
          v.apply( "index", f.index );
      }
      // const visitor
-     template < typename K, typename V > void visit( const K& k, const foo& f, V& v )
+     template < typename K, typename V > static void visit( const K& k, const foo& f, V& v )
      {
          v.apply( "hello", f.hello );
          v.apply( "world", f.world );
