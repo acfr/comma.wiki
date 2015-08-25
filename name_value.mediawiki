@@ -6,6 +6,8 @@
 # various functions for serialization/deserialization of arbitrary C++ structures as json, XML, path-value pairs, etc.
 # '''name-value-convert''': utility that converts between json, XML, ini files, path-value pairs, etc
 # '''name-value-get''': utility that gets value by name from json, XML, ini files, path-value pairs, etc
+# '''name-value-form-csv''': convert csv stream to indexed path-value pairs
+# '''name-value-to-csv''': convert indexed path-value pairs to csv stream
 
 <font color=red>todo:</font>: merge 1 and 2.
 
