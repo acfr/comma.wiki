@@ -197,6 +197,10 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 == utilities tutorials ==
 * '''csv-blocks'''
 '''group operation'''
+
 This is also known as the make-blocks operation, it appends a block field based on the values of id fields in the input.
+
 Appends block column based using the first field as the id 
 ( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id
+Appends block column based using two fields 
+( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id,,id
