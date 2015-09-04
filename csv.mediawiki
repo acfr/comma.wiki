@@ -194,3 +194,9 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-to-bin''': take ascii csv, output binary in given format
 * '''csv-blocks''': many operations on blocks of data based on the block field
 <font color=red>todo: brush up the csv operations for completeness</font>
+== utilities tutorials ==
+* '''csv-blocks'''
+'''group operation'''
+This is also known as the make-blocks operation, it appends a block field based on the values of id fields in the input.
+Appends block column based using the first field as the id 
+( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id
