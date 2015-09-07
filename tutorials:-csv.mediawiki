@@ -1,18 +1,17 @@
-== utilities tutorials ==
-* '''csv-blocks'''
-'''group operation'''
+== csv-blocks ==
+===group operation===
 
-This is also known as the make-blocks operation, it appends a block field based on the values of id fields in the input.
+'''group''' or '''make-blocks''' operation appends a block field based on the values of id fields in the input.
 
-Appends block column based using the first field as the id 
+Append block column based using the first field as an id:
 
  ( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id
 
-Appends block column based using two fields
+Append block column using two id fields:
 
  ( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id,,id
 
-'''index operation'''
+=== index operation ===
 
 Append the an index field based on the block number, this is like a zero based count of the records in a single block, first record has index value 0.
 
@@ -23,7 +22,7 @@ The same as above, however the index value is reversed, it counts down on the nu
 
  ( echo "a,1,1"; echo "a,2,2"; echo "a,3,2"; echo "b,1,1"; echo "b,2,1" ) | csv-blocks group --fields=id,,id | csv-blocks index --fields=,,,block --reverse
 
-'''head operation'''
+=== head operation ===
 
 This is for reading a specified number of records from x number of blocks (default is 1 block) from the head of stdin.
 
