@@ -168,6 +168,7 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
  cat timestamped.bin | csv-play --fields=,,t --binary=ui,d,t,i
 * '''csv-analyse''': try to guess binary size (width) of data in unknown binary stream
 * '''csv-bin-cut''': similar to linux cut, but handles binary fixed-width data
+* '''csv-blocks''': operations on blocks of data based on the block field
 * '''csv-calc''': column-wise operations on csv files: min, max, mean, stderr, diameter, etc
 * '''csv-cast''': take binary in given format, output binary in another format
 * '''csv-crc''': append/check/strip crc field
@@ -175,7 +176,6 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-from-bin''': take binary in given format, output ascii csv
 * '''csv-interval''': take intervals and separates them at points of overlap
 * '''csv-join''': join two csv streams by one or more fields
-* '''csv-make-blocks''': add block size column according to given rules
 * '''csv-paste''': same as linux paste, but works on ascii, binary, and constants
 * '''csv-play''': play back by time field one or more inputs
 * '''csv-quote''': take csv string, quote/unquote anything that is not a number (useful for scripting)
@@ -192,7 +192,6 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-time''': convert between a few time formats
 * '''csv-update''': take two files or streams, output values of the first stream updated with values from the second; reminiscent of sql update; see '''csv-update --help''' for more
 * '''csv-to-bin''': take ascii csv, output binary in given format
-* '''csv-blocks''': many operations on blocks of data based on the block field
 <font color=red>todo: brush up the csv operations for completeness</font>
 == utilities tutorials ==
 * '''csv-blocks'''
