@@ -193,4 +193,4 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-update''': take two files or streams, output values of the first stream updated with values from the second; reminiscent of sql update; see '''csv-update --help''' for more
 * '''csv-to-bin''': take ascii csv, output binary in given format
 <font color=red>todo: brush up the csv operations for completeness</font>
-== utilities tutorials == <https://github.com/acfr/comma/wiki/csv-tutorials>
+== utilities tutorials == < https://github.com/acfr/comma/wiki/csv-tutorials/ >
