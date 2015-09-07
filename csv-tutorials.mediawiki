@@ -16,11 +16,12 @@ Appends block column based using two fields
 
 Append the an index field based on the block number, this is like a zero based count of the records in a single block, first record has index value 0.
 
- ( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id,,id | csv-blocks --fields=,,,block
+ ( echo "a,1,1"; echo "a,2,2"; echo "a,3,2"; echo "b,1,1"; echo "b,2,1" ) | csv-blocks group --fields=id,,id | csv-blocks --fields=,,,block index
+
 
 The same as above, however the index value is reversed, it counts down on the number of records remaining in the block.
 
- ( echo "a,1,1"; echo "a,2,2"; echo "b,1,1"; ) | csv-blocks group --fields=id,,id | csv-blocks --fields=,,,block --reverse
+ ( echo "a,1,1"; echo "a,2,2"; echo "a,3,2"; echo "b,1,1"; echo "b,2,1" ) | csv-blocks group --fields=id,,id | csv-blocks index --fields=,,,block --reverse
 
 '''head operation'''
 
@@ -34,13 +35,13 @@ Opening test.bin in file descriptor 3, then run csv-blocks successively
 
  exec 3<> test.bin
 
- csv-blocks head --fields=,,,,block --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
+ csv-blocks head --fields=,,,,index --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
 
- csv-blocks head --fields=,,,,block --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
+ csv-blocks head --fields=,,,,index --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
 
- csv-blocks head --fields=,,,,block --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
+ csv-blocks head --fields=,,,,index --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
 
- csv-blocks head --fields=,,,,block --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
+ csv-blocks head --fields=,,,,index --binary 's[1],4ui' -u <&3 | csv-from-bin 's[1],4ui'
 
 test.bin is exhausted, close the file descriptor 3
  exec 3>&-
