@@ -80,10 +80,21 @@ format = ','.join( comma.csv.format.to_numpy( 't,3d,t,s[10],2i,ui' ) )
 record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 ```
 
-defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword. Note that ```binary=True``` is implied if ```format``` is given, while omitting ```format``` altogether defines an ascii stream.
+defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword. Note that ```binary=True``` is implied if ```format``` is given, while omitting ```format``` defines an ascii stream.
 
 # reading and writing data
+
+The following command will read a single record from ```record_stream``` and save it in a 1d numpy array ```record```:
 
 ```python
 record = record_stream.read( size=1 )
 ```
+
+In general, the ```size``` keyword tells ```read``` how many records to read. The dtype of elements in ```record``` is the same as ```record_t.dtype``` and the number of elements equals or is less than ```size``` (it will be less than ```size``` if the stream ends before the specified number of records is read). If ```size``` is not given, ```read``` will attempt to read as many records as is necessary to fill the 64Kb buffer. When reading from a file, all records can be read at once by using ```size=-1```. For instance, 
+
+```python
+record_stream = comma.csv.stream( record_t, fields=fields, format=format, source=open( 'input.bin', 'r' ) )
+record = record_stream.read( size=-1 )
+```
+
+will read all records from file 'input.bin'.
