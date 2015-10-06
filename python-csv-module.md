@@ -163,5 +163,33 @@ reads points in batches of three and, therefore, yields
 
 Note that the last read ```points``` contains only two elements.
 
-## reading arrays as part of records
+## arrays as part of records
 
+Suppose the input stream starts like this
+
+```
+20150101T000000.123456,0,1,2,3,4,5
+20150101T000001.123456,0,1,2,3,4,5
+20150101T000002.123456,0,1,2,3,4,5
+...
+```
+
+where the six numbers represent values of a 2x3 matrix. Then the matrix can be read into a record containing a 2d numpy array by using numpy type '(2,3)float64'. For instance, running the following code
+
+```
+import comma
+import numpy
+
+event_t = comma.csv.struct( 'time,signal', 'datetime64[us]', '(2,3)f8' )
+stream = comma.csv.stream( event_t )
+
+event = stream.read( size=1 )
+event['signal'] += [ [0,-1,-2], [-3,-4,-5] ]
+stream.write( event )
+```
+
+yields
+
+```
+20150101T000000.123456,0.0,0.0,0.0,0.0,0.0,0.0
+```
