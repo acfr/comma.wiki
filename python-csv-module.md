@@ -96,7 +96,7 @@ In general, the ```size``` keyword tells ```read``` how many records to read. Th
 
 ```python
 record_stream = comma.csv.stream( record_t, source=open( 'input.csv', 'r' ) )
-record = record_stream.read( size=-1 )
+records = record_stream.read( size=-1 )
 ```
 
 will read all records from file 'input.csv'.
@@ -106,8 +106,13 @@ will read all records from file 'input.csv'.
 The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands
 
 ```python
-record = record_stream.read( size=-1 )
-record['event']['t'] += numpy.timedelta64( 1, 's' )
-record['event']['x'] -= 0.1
+record_stream = comma.csv.stream( record_t, source=open( 'input.csv', 'r' ), target=open( 'output.csv', 'w' ) )
+records = record_stream.read( size=-1 )
+records['event']['t'] += numpy.timedelta64( 1, 's' )
+records['event']['x'] -= 0.1
 ```
-to add 1 second to the time and subtract 0.1 from the x-coordinate of every event.
+to add 1 second to the time and subtract 0.1 from the x-coordinate of every event recorded in 'input.csv'. Then the modified records can be written to 'output.csv':
+
+```python
+record_stream.write( records )
+```
