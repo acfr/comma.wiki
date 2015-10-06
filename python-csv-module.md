@@ -110,4 +110,4 @@ record = record_stream.read( size=-1 )
 record['event']['t'] += numpy.timedelta64( 1, 's' )
 record['event']['x'] -= 0.1
 ```
-to add 1 second to time and subtract 0.1 from the x-coordinate of every event.
+to add 1 second to the time and subtract 0.1 from the x-coordinate of every event.
