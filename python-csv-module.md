@@ -119,3 +119,47 @@ record_stream.write( records )
 
 # comments
 
+## the effect of size keyword
+
+Suppose the input stream contains the following
+
+```
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+```
+
+Then, running the following code
+
+```
+import comma
+import numpy
+
+point_t = comma.csv.struct( 'x', 'float64' )
+
+record_stream = comma.csv.stream( point_t )
+
+for i,points in enumerate( record_stream.iter( size=3 ), start=1 ):
+  points['x'] += i
+  record_stream.write( points )
+```
+
+reads points in batches of three and, therefore, yields
+
+```
+1.0
+1.0
+1.0
+2.0
+2.0
+2.0
+3.0
+3.0
+3.0
+```
