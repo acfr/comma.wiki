@@ -84,6 +84,8 @@ defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```form
 
 # reading and writing data
 
+## reading
+
 The following command will read a single record from ```record_stream``` and save it in a 1d numpy array ```record```:
 
 ```python
@@ -98,3 +100,15 @@ record = record_stream.read( size=-1 )
 ```
 
 will read all records from file 'input.csv'.
+
+## processing data
+
+The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands:
+
+```python
+record['observer']['name'] = numpy.char.lower( record['observer']['name'] )
+record['event']['t'] += numpy.timedelta64( 1, 's' )
+record['event']['x'] += 1.0
+record['event']['y'] -= 1.0
+record['event']['z'] -= 2.0
+```
