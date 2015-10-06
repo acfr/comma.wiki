@@ -132,7 +132,6 @@ Suppose the input stream contains the following
 0.0
 0.0
 0.0
-0.0
 ```
 
 Then, running the following code
@@ -161,5 +160,6 @@ reads points in batches of three and, therefore, yields
 2.0
 3.0
 3.0
-3.0
 ```
+
+Note that the last read ```points``` contains only two elements.
