@@ -43,7 +43,7 @@ A csv stream for the data described by type ```record_t``` will have fields ```o
 
 # defining streams
 
-## simple stream
+## simple streams
 
 The following command defines a csv stream for data of type ```record_t```:
 
