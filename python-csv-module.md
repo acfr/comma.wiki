@@ -141,7 +141,6 @@ import comma
 import numpy
 
 point_t = comma.csv.struct( 'x', 'float64' )
-
 record_stream = comma.csv.stream( point_t )
 
 for i,points in enumerate( record_stream.iter( size=3 ), start=1 ):
