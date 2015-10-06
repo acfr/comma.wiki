@@ -83,3 +83,7 @@ record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword. Note that ```binary=True``` is implied if ```format``` is given, while omitting ```format``` altogether defines an ascii stream.
 
 # reading and writing data
+
+```python
+record = record_stream.read( size=1 )
+```
