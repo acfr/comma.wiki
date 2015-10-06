@@ -103,12 +103,11 @@ will read all records from file 'input.csv'.
 
 ## processing data
 
-The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands:
+The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands
 
 ```python
-record['observer']['name'] = numpy.char.lower( record['observer']['name'] )
+record = record_stream.read( size=-1 )
 record['event']['t'] += numpy.timedelta64( 1, 's' )
-record['event']['x'] += 1.0
-record['event']['y'] -= 1.0
-record['event']['z'] -= 2.0
+record['event']['x'] -= 0.1
 ```
+to add 1 second to time and subtract 0.1 from the x-coordinate of every event.
