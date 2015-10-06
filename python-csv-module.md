@@ -101,7 +101,7 @@ records = record_stream.read( size=-1 )
 
 will read all records from file 'input.csv'.
 
-## processing data
+## processing and writing data
 
 The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands
 
@@ -116,3 +116,6 @@ to add 1 second to the time and subtract 0.1 from the x-coordinate of every even
 ```python
 record_stream.write( records )
 ```
+
+# comments
+
