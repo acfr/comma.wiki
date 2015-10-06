@@ -28,7 +28,7 @@ event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
 
 Note that ```event_t``` represents a type; it does not contain any data.
 
-## hierarchical data structures
+## hierarchical
 
 Types defined with ```comma.csv.struct``` can be used along with numpy types to describe the types of fields in other data structures. For instance, one can define a new type using event_t defined previously:
 
