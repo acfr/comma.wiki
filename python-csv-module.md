@@ -8,7 +8,34 @@ Two classes are provided:
 * <b>struct</b>: creating data structures
 * <b>stream</b>: reading and writing csv-style streams
 
-## creating data structures
+# creating data structures
+
+## basic
 
 An object of type comma.csv.struct represents the meaning and type of data contained in a csv stream. As such, the user is required to provide field names and their numpy types when creating these objects. For instance, a struct for representing timestamped coordinates of a 3d point can be created like this:
-  comma.csv.struct( 't,x,y,z', 'datetime64[us]', 'float64', 'float64', 'float64' )
+
+```python
+import comma
+event_t = comma.csv.struct( 't,x,y,z', 'datetime64[us]', 'float64', 'float64', 'float64' )
+```
+
+where the first argument describes the fields of a csv stream ('t,x,y,z') and the following four arguments specify the numpy types of the fields (or strings corresponding to numpy types). Alternatively, one can make use of ```comma.csv.format.to_numpy``` function to convert comma format string to numpy types:
+
+```python
+import comma
+event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
+```
+
+Note that ```event_t``` represents a type; it does not contain any data.
+
+## hierarchical data structures
+
+Types defined with ```comma.csv.struct``` can be used along with numpy types to describe the types of fields in other data structures. For instance, one can define a new type using event_t defined previously:
+
+```python
+import comma
+event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
+observation_t = comma.csv.struct( 'observer,event,id', 'S10', event_t, 'uint32' )
+```
+
+A csv stream for the data described by type ```observation_t``` will have fields ```observer,event/t,event/x,event/y,event/z,id```. 
