@@ -180,7 +180,7 @@ where the six numbers represent values of a 2x3 matrix. Then the matrix can be r
 import comma
 import numpy
 
-event_t = comma.csv.struct( 'time,signal', 'datetime64[us]', '(2,3)float64' )
+event_t = comma.csv.struct( 't,signal', 'datetime64[us]', '(2,3)float64' )
 stream = comma.csv.stream( event_t )
 
 event = stream.read( size=1 )
