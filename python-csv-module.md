@@ -101,7 +101,7 @@ records = record_stream.read( size=-1 )
 
 will read all records from file 'input.csv'.
 
-## processing and writing data
+## processing and writing
 
 The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands
 
