@@ -194,4 +194,4 @@ yields
 
 ## performance
 
-Python utilities using ```comma.csv.stream``` are generally 14 times slower than the equivalent c++ utilities (both binary and ascii), provided that a large enough size is used when reading (the default size is usually sufficient). A moderate degradation in performance (a factor of a few) may be expected if size=1 is used.
+Python utilities using ```comma.csv.stream``` are generally 15 times slower than the equivalent c++ utilities (both binary and ascii), provided that a large enough size is used when reading (the default size is usually sufficient). A moderate degradation in performance (a factor of a few) may be expected if size=1 is used.
