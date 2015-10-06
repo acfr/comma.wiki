@@ -136,7 +136,7 @@ Suppose the input stream contains the following
 
 Then, running the following code
 
-```
+```python
 import comma
 import numpy
 
@@ -176,7 +176,7 @@ Suppose the input stream starts like this
 
 where the six numbers represent values of a 2x3 matrix. Then the matrix can be read into a record containing a 2d numpy array by using numpy type '(2,3)float64'. For instance, running the following code
 
-```
+```python
 import comma
 import numpy
 
