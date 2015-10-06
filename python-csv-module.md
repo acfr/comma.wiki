@@ -93,8 +93,8 @@ record = record_stream.read( size=1 )
 In general, the ```size``` keyword tells ```read``` how many records to read. The dtype of elements in ```record``` is the same as ```record_t.dtype``` and the number of elements equals or is less than ```size``` (it will be less than ```size``` if the stream ends before the specified number of records is read). If ```size``` is not given, ```read``` will attempt to read as many records as is necessary to fill the 64Kb buffer. When reading from a file, all records can be read at once by using ```size=-1```. For instance, 
 
 ```python
-record_stream = comma.csv.stream( record_t, fields=fields, format=format, source=open( 'input.bin', 'r' ) )
+record_stream = comma.csv.stream( record_t, source=open( 'input.csv', 'r' ) )
 record = record_stream.read( size=-1 )
 ```
 
-will read all records from file 'input.bin'.
+will read all records from file 'input.csv'.
