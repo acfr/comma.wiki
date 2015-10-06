@@ -43,6 +43,8 @@ A csv stream for the data described by type ```record_t``` will have fields ```o
 
 # defining streams
 
+## simple stream
+
 The following command defines a csv stream for data of type ```record_t```:
 
 ```python
@@ -68,4 +70,9 @@ record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin
 
 The ```flush``` keyword used above ensures the output stream is flushed (by default, the output is buffered).
 
+## complex streams
+
+An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have a stream that has more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` and ```format``` keywords when creating a stream.
+
 # reading and writing data
+
