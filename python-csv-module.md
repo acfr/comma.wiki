@@ -10,7 +10,7 @@ Two classes are provided:
 
 # creating data structures
 
-## basic
+## basics
 
 An object of type comma.csv.struct represents the meaning and type of data contained in a csv stream. As such, the user is required to provide field names and their numpy types when creating these objects. For instance, a struct for representing timestamped coordinates of a 3d point can be created like this:
 
@@ -35,7 +35,8 @@ Types defined with ```comma.csv.struct``` can be used along with numpy types to 
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observation_t = comma.csv.struct( 'observer,event,id', 'S10', event_t, 'uint32' )
+observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 ```
 
-A csv stream for the data described by type ```observation_t``` will have fields ```observer,event/t,event/x,event/y,event/z,id```. 
+A csv stream for the data described by type ```record_t``` will have fields ```observer/name,observer/id,event/t,event/x,event/y,event/z``` and format ```s[10],ui,t,3d```. Complex hierarchical types can be created this way.
