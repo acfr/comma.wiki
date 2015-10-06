@@ -72,7 +72,14 @@ The ```flush``` keyword used above ensures the output stream is flushed (by defa
 
 ## complex streams
 
-An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have a stream that has more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` and ```format``` keywords when creating a stream.
+An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` and ```format``` keywords when creating a stream. For instance,
+
+```python
+fields = ',event/x,event/y,event/z,event/t,observer/name,,,observer/id'
+format = ','.join( comma.csv.format.to_numpy( 'i,3d,t,s[10],2i,ui' ) )
+record_stream = comma.csv.stream( record_t, fields=fields, format=format )
+```
+
+defines a binary stream of format ```i,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword (note that ```binary=True``` is implied if ```format``` is given).
 
 # reading and writing data
-
