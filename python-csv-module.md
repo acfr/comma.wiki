@@ -10,7 +10,7 @@ Two classes are provided:
 
 # creating data structures
 
-## basics
+## basic
 
 An object of type comma.csv.struct represents the meaning and type of data contained in a csv stream. As such, the user is required to provide field names and their numpy types when creating these objects. For instance, a struct for representing timestamped coordinates of a 3d point can be created like this:
 
