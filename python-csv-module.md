@@ -138,7 +138,6 @@ Then, running the following code
 
 ```python
 import comma
-import numpy
 
 point_t = comma.csv.struct( 'x', 'float64' )
 record_stream = comma.csv.stream( point_t )
@@ -178,7 +177,6 @@ where the six numbers represent values of a 2x3 matrix. Then the matrix can be r
 
 ```python
 import comma
-import numpy
 
 event_t = comma.csv.struct( 't,signal', 'datetime64[us]', '(2,3)float64' )
 stream = comma.csv.stream( event_t )
