@@ -66,6 +66,6 @@ By default, the source of the stream is stdin and the target is stdout. If the u
 record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
 ```
 
-The ```flush``` keyword ensures the output stream is flushed (by default, the output is buffered).
+The ```flush``` keyword used above ensures the output stream is flushed (by default, the output is buffered).
 
 # reading and writing data
