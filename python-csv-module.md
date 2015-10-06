@@ -40,3 +40,32 @@ record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 ```
 
 A csv stream for the data described by type ```record_t``` will have fields ```observer/name,observer/id,event/t,event/x,event/y,event/z``` and format ```s[10],ui,t,3d```. Complex hierarchical types can be created this way.
+
+# defining streams
+
+The following command defines a csv stream for data of type ```record_t```:
+
+```python
+record_stream = comma.csv.stream( record_t )
+```
+
+By default, it is an ascii stream with entries delimited by a comma. The latter can be changed by specifying ```delimiter``` keyword, e.g. 
+
+```python
+record_stream = comma.csv.stream( record_t, delimiter='|' )
+```
+
+Set ```binary``` keyword to ```True``` if the stream is binary, e.g. 
+
+```python
+record_stream = comma.csv.stream( record_t, binary=True )
+```
+
+By default, the source of the stream is stdin and the target is stdout. If the user wishes to read data from a file and/or write to another file, set ```source``` and ```target``` keywords to the suitable file objects, e.g.
+```python
+record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
+```
+
+The ```flush``` keyword ensures the output stream is flushed (by default, the output is buffered).
+
+# reading and writing data
