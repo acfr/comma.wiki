@@ -162,3 +162,6 @@ reads points in batches of three and, therefore, yields
 ```
 
 Note that the last read ```points``` contains only two elements.
+
+## reading arrays as part of records
+
