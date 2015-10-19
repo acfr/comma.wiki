@@ -84,7 +84,11 @@ Will not run until at least 4 or all CPUs (out of ''--max-parallel'' number) are
 
 Will run only when no other test is running.
 
+You may explicitly specify limits for arbitrary resources, see the tutorial for examples.
+
 === quick tutorial ===
+
+Seeing once is better than reading a hundred times. You may start with this [[tutorials:-comma-test-run|tutorial]].
  mkdir success
  echo "hello=\"world\"" > success/input
  echo "hello=\"world\"" > success/expected
