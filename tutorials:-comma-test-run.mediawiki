@@ -41,15 +41,19 @@
  time comma-test-run --max-parallel=6 --max-resources=custom.limits --debug
 
 Run the command above a few times. Note:
-* there is only one queen bee; test.0 runs serially, everyone else waits.
+* there is only one queen bee; therefore, test.0 runs serially, everyone else waits.
+* other tests run in parallel; the maximal number of working bees involved in 5 * 10 = 50, which is less than the limit of 100
 * the total run time is either just above 10s (if test.0 happened to run first or last) or just above 15s (if some tests from 1 to 5 run before test.0, then test.0, then the remainder of non-zero tests)
 * test.0 and all tests running after it display the "waiting for resources" message (turned on by the '--debug') unless test.0 runs first and therefore, does not wait.
 
-Now, run
+Try yourself:
+ decrease the limit for working bees to 30 (in the 'custom.limits' file). Re-run the command above. What do you observe?
+
+Now, run:
  time comma-test-run --max-parallel=6 --debug
 
 I.e., same "tests" and same input files but no custom limits given on the command line. Note:
-* the run-time is just over 30s
+* now the run-time is just over 30s
 * '''all tests''' run '''serially'''; this happens because 'comma-test-run' does not know the limits for robots counters and effectively sets them to zero. Therefore, whenever a test makes a request for robots, the limits are exceeded, and tests are serialized.
 
-You may specify custom limits explicitly in the ''config'' files.
+You may specify custom limits explicitly in the ''config'' files. When doing so, you '''must''' provide custom resource limits explicitly via the '--max-resources' option, otherwise, your tests will never run in parallel.
