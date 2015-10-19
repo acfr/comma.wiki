@@ -55,5 +55,5 @@ I.e., same "tests" and same input files but no custom limits given on the comman
 
 You may specify custom limits explicitly in the ''config'' files. When doing so, you '''must''' provide custom resource limits explicitly via the '--max-resources' option, otherwise, your tests will never run in parallel.
 
-==== Try yourself ====
+==== Bonus question ====
 Decrease the limit for working bees to 30 (in the 'custom.limits' file). Re-run the command above. What do you observe?
