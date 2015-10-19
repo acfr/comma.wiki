@@ -64,6 +64,10 @@ Options:
 
 To disable tests in a directory and all its subdirectories, create an empty file named ''disabled'' in that directory.
 
+=== quick tutorial ===
+
+Seeing once is supposedly better than reading a hundred times. You may start with this [[tutorials:-comma-test-run|tutorial]].
+
 === to run tests in parallel ===
 Parallel/serial execution is subject to the following rules:
 * If none of ''--parallel'' and ''--max-parallel'' options is given, tests are run sequentially. This is the default.
@@ -86,13 +90,9 @@ Will run only when no other test is running.
 
 You may explicitly specify limits for arbitrary resources, see the tutorial for examples.
 
-=== quick tutorial ===
-
-Seeing once is better than reading a hundred times. You may start with this [[tutorials:-comma-test-run|tutorial]].
-
 === to automate resources management ===
 
-Comma provided a script for semi-automatic generation of resources configuration files. First, run a test stand-alone instructing ''comma-test-run'' to accumulate system load data:
+Comma provides a script for semi-automatic generation of resources configuration files. First, run a test stand-alone instructing ''comma-test-run'' to accumulate system load data:
  comma-test-run --estimate-resources
 
 The ''--estimate-resources'' option instructs ''comma-test-run'' to start ''comma-top'' on the background before running the actual tests. The accumulated measurements of CPU and memory utilization would be stored in ''output/performance.csv'' file (note that if the test is too short, this file may be empty; likely, such short tests do not need any resources management after all). Obviously, this run of the test shall be done on an otherwise unloaded system handling a minimal number of other tasks.
