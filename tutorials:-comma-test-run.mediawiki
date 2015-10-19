@@ -55,7 +55,9 @@ Now, run the command
 
 I.e., same "tests" and same input files are used but no custom limits are given on the command line. Note:
 * now the run-time is just over 30s
-* '''all tests''' run '''serially'''; this happens because 'comma-test-run' does not know the limits for robots counters and effectively sets them to zero. Therefore, whenever a test makes a request for robots, the limits are exceeded, and tests are serialized.
+* '''all tests''' run '''serially'''; this happens because 'comma-test-run' does not know the limits for robots counters and effectively sets them to zero. Therefore, whenever a test makes a request for robots, the limits are exceeded and tests are serialized.
+
+==== Summary ====
 
 You may specify custom limits explicitly in the ''config'' files. When doing so, you '''must''' provide custom resource limits explicitly via the '--max-resources' option, otherwise, your tests will never run in parallel.
 
