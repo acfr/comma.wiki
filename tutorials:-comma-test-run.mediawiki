@@ -20,6 +20,8 @@
 
 === Specifying custom resource limits ===
 
+Create a sample directory of "tests":
+
  echo "#!/bin/bash" > test
  echo "sleep 5" >> test
  chmod u+x test
