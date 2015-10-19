@@ -49,4 +49,7 @@ Now, run
  time comma-test-run --max-parallel=6 --debug
 
 I.e., same "tests" and same input files but no custom limits given on the command line. Note:
-* ''all tests'' run ''serially''
+* the run-time is just over 30s
+* '''all tests''' run '''serially'''; this happens because 'comma-test-run' does not know the limits for robots counters and effectively sets them to zero. Therefore, whenever a test makes a request for robots, the limits are exceeded, and tests are serialized.
+
+You may specify custom limits explicitly in the ''config'' files.
