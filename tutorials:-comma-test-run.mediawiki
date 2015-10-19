@@ -40,15 +40,17 @@ Create a sample directory of "tests":
    touch test.$num/input
  done
 
+Run the command
+
  time comma-test-run --max-parallel=6 --max-resources=custom.limits --debug
 
-Run the command above a few times. Note:
+a few times. Note:
 * there is only one queen bee; therefore, test.0 runs serially, everyone else waits.
 * other tests run in parallel; the maximal number of working bees involved in 5 * 10 = 50, which is less than the limit of 100
 * the total run time is either just above 10s (if test.0 happened to run first or last) or just above 15s (if some tests from 1 to 5 run before test.0, then test.0, then the remainder of non-zero tests)
 * test.0 and all tests running after it display the "waiting for resources" message (turned on by the '--debug') unless test.0 runs first and therefore, does not wait.
 
-Now, run:
+Now, run the command
  time comma-test-run --max-parallel=6 --debug
 
 I.e., same "tests" and same input files but no custom limits given on the command line. Note:
