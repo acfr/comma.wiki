@@ -89,21 +89,6 @@ You may explicitly specify limits for arbitrary resources, see the tutorial for 
 === quick tutorial ===
 
 Seeing once is better than reading a hundred times. You may start with this [[tutorials:-comma-test-run|tutorial]].
- mkdir success
- echo "hello=\"world\"" > success/input
- echo "hello=\"world\"" > success/expected
- echo "cat" > success/test
- chmod +x success/test
-
- comma-test-run
-
- mkdir failure
- echo "hello=\"world\"" > failure/input
- echo "hello=\"moon\"" > failure/expected
- echo "cat" > failure/test
- chmod +x failure/test
-
- comma-test-run
 
 === to automate resources management ===
 
