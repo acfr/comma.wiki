@@ -70,7 +70,7 @@ record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ) )
 
 By default, the source of the stream is stdin and the target is stdout. If the user wishes to read data from a file and/or write to another file, set ```source``` and ```target``` keywords to the suitable file objects, e.g.
 ```python
-record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
+record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ), source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
 ```
 
 The ```flush``` keyword used above ensures the output stream is flushed (by default, the output is buffered).
