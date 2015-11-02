@@ -62,10 +62,10 @@ By default, it is an ascii stream with entries delimited by a comma. The latter 
 record_stream = comma.csv.stream( record_t, delimiter='|' )
 ```
 
-Set ```binary``` keyword to ```True``` if the stream is binary, e.g. 
+For binary streams, set ```format``` keyword to a string representing binary format of if the input stream, e.g. 
 
 ```python
-record_stream = comma.csv.stream( record_t, binary=True )
+record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ) )
 ```
 
 By default, the source of the stream is stdin and the target is stdout. If the user wishes to read data from a file and/or write to another file, set ```source``` and ```target``` keywords to the suitable file objects, e.g.
@@ -85,7 +85,7 @@ format = ','.join( comma.csv.format.to_numpy( 't,3d,t,s[10],2i,ui' ) )
 record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 ```
 
-defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword. Note that ```binary=True``` is implied if ```format``` is given, while omitting ```format``` defines an ascii stream.
+defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword.
 
 # reading and writing data
 
