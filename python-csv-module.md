@@ -30,7 +30,7 @@ Note that ```event_t``` represents a type; it does not contain any data.
 A data object of type event_t can be instantiated using numpy and the type string:
 
 ```python
-event = np.empty(shape=N, dtype=event_t.flat_dtype) # create N data objects of type event_t
+event = np.empty( (2,3), dtype=event_t ) # create (2,3) array of objects of type event_t
 ```
 
 ## hierarchical
