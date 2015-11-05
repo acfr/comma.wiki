@@ -19,18 +19,25 @@ import comma
 event_t = comma.csv.struct( 't,x,y,z', 'datetime64[us]', 'float64', 'float64', 'float64' )
 ```
 
-where the first argument describes the fields of a csv stream ('t,x,y,z') and the following four arguments specify the numpy types of the fields (or strings corresponding to numpy types). Alternatively, one can make use of ```comma.csv.format.to_numpy``` function to convert comma format string to numpy types:
+where the first argument describes the fields of a csv stream ('t,x,y,z') and the following four arguments specify the numpy types of the fields (or strings corresponding to numpy types). For more details on numpy types, consult the following pages:
+
+http://docs.scipy.org/doc/numpy/user/basics.rec.html
+
+http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html
+
+Alternatively, one can make use of ```comma.csv.format.to_numpy``` function to convert comma format string to numpy types:
 
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
 ```
 
-Note that ```event_t``` represents a type; it does not contain any data.
-A data object of type event_t can be instantiated using numpy and the type string:
+Note that ```event_t``` represents a type; it does not contain any data. It can be used in place of numpy dtype, for instance, to instantiate numpy arrays:
 
 ```python
-event = np.empty( (2,3), dtype=event_t ) # create (2,3) array of objects of type event_t
+import comma
+event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
+event = np.empty( 10, dtype=event_t ) # create an array of 10 objects of type event_t
 ```
 
 ## hierarchical
