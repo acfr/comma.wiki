@@ -38,7 +38,7 @@ Note that ```event_t``` represents a type; it does not contain any data. It can 
 import comma
 import numpy as np
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-event = np.empty( 10, dtype=event_t ) # create an array of 10 objects of type event_t
+events = np.empty( 10, dtype=event_t ) # create an array of 10 objects of type event_t
 ```
 
 ## hierarchical
