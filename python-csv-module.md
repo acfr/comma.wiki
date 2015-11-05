@@ -48,7 +48,7 @@ Types defined with ```comma.csv.struct``` can be used along with numpy types to 
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
 record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 ```
 
@@ -63,7 +63,7 @@ The following command defines a csv stream for data of type ```record_t```:
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
 record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 
 record_stream = comma.csv.stream( record_t )
@@ -80,7 +80,7 @@ For binary streams, set ```format``` keyword to a string representing binary for
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
 record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 
 record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ) )
@@ -100,7 +100,7 @@ An input stream where the csv data matches the fields of a ```struct``` type is 
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
 record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 
 fields = ',event/x,event/y,event/z,event/t,observer/name,,,observer/id'
