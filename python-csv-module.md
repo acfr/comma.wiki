@@ -110,7 +110,7 @@ format = ','.join( comma.csv.format.to_numpy( 't,3d,t,s[10],2i,ui' ) )
 record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 ```
 
-defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword.
+defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword. Omitting ```format``` keyword would create an ascii stream.
 
 # reading and writing data
 
