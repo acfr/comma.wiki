@@ -61,6 +61,11 @@ A csv stream for the data described by type ```record_t``` will have fields ```o
 The following command defines a csv stream for data of type ```record_t```:
 
 ```python
+import comma
+event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
+observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
+
 record_stream = comma.csv.stream( record_t )
 ```
 
@@ -73,6 +78,11 @@ record_stream = comma.csv.stream( record_t, delimiter='|' )
 For binary streams, set ```format``` keyword to a string representing binary format of if the input stream, e.g. 
 
 ```python
+import comma
+event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
+observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
+
 record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ) )
 ```
 
@@ -88,6 +98,11 @@ The ```flush``` keyword used above ensures the output stream is flushed (by defa
 An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` and ```format``` keywords when creating a stream. For instance,
 
 ```python
+import comma
+event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
+observer_t = comma.csv.struct( 'name,id', 'S10', 'uint32' )
+record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
+
 fields = ',event/x,event/y,event/z,event/t,observer/name,,,observer/id'
 format = ','.join( comma.csv.format.to_numpy( 't,3d,t,s[10],2i,ui' ) )
 record_stream = comma.csv.stream( record_t, fields=fields, format=format )
