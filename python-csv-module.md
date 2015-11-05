@@ -147,6 +147,21 @@ to add 1 second to the time and subtract 0.1 from the x-coordinate of every even
 record_stream.write( records )
 ```
 
+## iterating over input stream records
+
+To iterate over an input stream fed, for instance, on stdin and output to stdout, make use of ```iter()``` as follows:
+
+```python
+record_stream = comma.csv.stream( record_t )
+for records in record_stream.iter():
+  records['event']['t'] += numpy.timedelta64( 1, 's' )
+  records['event']['x'] -= 0.1
+  record_stream.write( records )
+```
+
+```iter()``` accepts ```size``` keyword with the same meaning as in ```read()```. By default, it will try to read many records at once. To read records one by one, use ```iter( size=1 )```.
+
+
 # comments
 
 ## the effect of size keyword
