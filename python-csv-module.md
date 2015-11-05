@@ -149,7 +149,7 @@ record_stream.write( records )
 
 ## iterating over input stream records
 
-To iterate over an input stream fed, for instance, on stdin and output to stdout, make use of ```iter()``` as follows:
+To iterate over an input stream, make use of ```iter()``` as follows:
 
 ```python
 record_stream = comma.csv.stream( record_t )
