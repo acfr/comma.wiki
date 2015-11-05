@@ -43,7 +43,7 @@ events = np.empty( 10, dtype=event_t ) # create an array of 10 objects of type e
 
 ## hierarchical
 
-Types defined with ```comma.csv.struct``` can be used along with numpy types to describe the types of fields in other data structures. For instance, one can define a new type using event_t defined previously:
+Types defined with ```comma.csv.struct``` can be used along with numpy types to describe the types of fields in other data structures. For instance, the definition of record_t below uses event_t and observer_t defined previously:
 
 ```python
 import comma
