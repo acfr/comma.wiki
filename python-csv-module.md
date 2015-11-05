@@ -95,7 +95,7 @@ record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin
 
 The ```flush``` keyword used above ensures the output stream is flushed (by default, the output is buffered).
 
-## complex streams
+## streams with extra fields or mixed fields
 
 An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` and ```format``` keywords when creating a stream. For instance,
 
