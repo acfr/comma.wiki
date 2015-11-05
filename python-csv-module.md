@@ -97,7 +97,7 @@ The ```flush``` keyword used above ensures the output stream is flushed (by defa
 
 ## streams with extra fields or mixed fields
 
-An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` and ```format``` keywords when creating a stream. For instance,
+An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` keyword ( and ```format``` if the stream is binary) when creating a stream. For instance,
 
 ```python
 import comma
