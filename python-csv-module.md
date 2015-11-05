@@ -169,14 +169,14 @@ for records in record_stream.iter():
 Suppose the input stream contains the following
 
 ```
-0.0
-0.0
-0.0
-0.0
-0.0
-0.0
-0.0
-0.0
+0
+0
+0
+0
+0
+0
+0
+0
 ```
 
 Then, running the following code
@@ -195,14 +195,14 @@ for i,points in enumerate( record_stream.iter( size=3 ), start=1 ):
 reads points in batches of three and, therefore, yields
 
 ```
-1.0
-1.0
-1.0
-2.0
-2.0
-2.0
-3.0
-3.0
+1
+1
+1
+2
+2
+2
+3
+3
 ```
 
 Note that the last read ```points``` contains only two elements.
@@ -236,6 +236,22 @@ yields
 ```
 20150101T000000.123456,0.0,0.0,0.0,0.0,0.0,0.0
 ```
+
+## concise fields
+
+It is not necessary to spell out the full path of the fields if they follow the default order, that is the order used in the definition. For instance, 
+
+```python
+import comma
+coordinates_t = comma.csv.struct( 'x,y', *comma.csv.format.to_numpy( '2d' ) )
+orientation_t = comma.csv.struct( 'yaw', *comma.csv.format.to_numpy( 'd' ) )
+position_t = comma.csv.struct( 'coordinates,orientation', coordinates_t, orientation_t )
+timestamped_position_t = comma.csv.struct( 't,position', *comma.csv.format.to_numpy( 't' ), position_t )
+
+input_stream = comma.csv.stream( timestamped_position_t, fields='position/orientation,position/coordinates,t' )
+```
+
+defines a stream with fields ```position/orientation/yaw,position/coordinates/x,position/coordinates/y,t```.
 
 ## performance
 
