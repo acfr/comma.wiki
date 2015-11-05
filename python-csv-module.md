@@ -72,10 +72,12 @@ record_stream = comma.csv.stream( record_t )
 By default, it is an ascii stream with entries delimited by a comma. The latter can be changed by specifying ```delimiter``` keyword, e.g. 
 
 ```python
-record_stream = comma.csv.stream( record_t, delimiter='|' )
+record_stream = comma.csv.stream( record_t, delimiter='|', precision=4 )
 ```
 
-For binary streams, set ```format``` keyword to a string representing binary format of if the input stream, e.g. 
+Precision of the floating point output is controlled by ```precision``` keyword, which by default is set to 12.
+
+For a binary stream, set ```binary``` keyword to ```True```, e.g. 
 
 ```python
 import comma
@@ -83,12 +85,12 @@ event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
 observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
 record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 
-record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ) )
+record_stream = comma.csv.stream( record_t, binary=True )
 ```
 
 By default, the source of the stream is stdin and the target is stdout. If the user wishes to read data from a file and/or write to another file, set ```source``` and ```target``` keywords to the suitable file objects, e.g.
 ```python
-record_stream = comma.csv.stream( record_t, format=','.join( record_t.types ), source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
+record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
 ```
 
 The ```flush``` keyword used above ensures the output stream is flushed (by default, the output is buffered).
