@@ -88,7 +88,7 @@ The <code>flush</code> keyword used above ensures the output stream is flushed (
 
 === streams with extra fields or mixed fields ===
 
-An input stream where the csv data matches the fields of a <code>struct</code> type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate <code>fields</code> keyword ( and <code>format</code> if the stream is binary) when creating a stream. For instance,
+An input stream where the csv data matches the fields of a <code>struct</code> type is simple. However, it is common to have streams that have more fields than required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate <code>fields</code> keyword ( and <code>format</code> if the stream is binary) when creating a stream. For instance,
 
 ```python
 import comma
