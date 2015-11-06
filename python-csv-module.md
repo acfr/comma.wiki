@@ -281,7 +281,7 @@ for i, events in enumerate( input_stream.iter() ):
   output_stream.write( output )
 ```
 
-and create a file called input with the following content:
+and create a file called input.csv with the following content:
 
 ```
 -1,1.0,-2.0,abc,nothing,20130101T010100.123456,3.0,10,20
@@ -289,10 +289,10 @@ and create a file called input with the following content:
 -3,1.0,-4.0,ghi,nothing,20150303T030300.123456,5.0,10,20
 ```
 
-then executing
+Then, executing
 
 ```
-cat input |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./attach-min-max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
+cat input.csv |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./attach-min-max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
 ```
 
 yields
