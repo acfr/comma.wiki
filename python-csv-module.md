@@ -274,7 +274,7 @@ input_stream = comma.csv.stream( event_t, fields=fields, format=format )
 output_t = comma.csv.struct( 'min,max', 'float64', 'float64' )
 output_stream = comma.csv.stream( output_t, binary=True, tied=input_stream )
 
-for i, events in enumerate( input_stream.iter() ):
+for events in input_stream.iter():
   output = np.empty( events.size, dtype=output_t )
   output['min'] = np.min( events['coordinates'].view( '3float64' ), axis=1 )
   output['max'] = np.max( events['coordinates'].view( '3float64' ), axis=1 )
