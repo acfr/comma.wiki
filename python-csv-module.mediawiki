@@ -59,7 +59,7 @@ A csv stream for the data of type <code>record_t</code> will have fields
 
 === simple streams ===
 
-With the above definition of <code>record_t</code>, the following command defines a csv stream for data of type <code>record_t</code>:
+The following command defines a csv stream for data of type <code>record_t</code>:
 
 ```python
 record_stream = comma.csv.stream( record_t )
