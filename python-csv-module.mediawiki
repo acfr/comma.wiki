@@ -1,6 +1,6 @@
-# intro
+== intro ==
 
-Refer to [csv](https://github.com/acfr/comma/wiki/csv) for the motivation behind the module and to [snark (and comma) for dummies, on Ubuntu/Debian](https://github.com/acfr/snark/wiki/Snark-%28and-comma%29-for-dummies%2C-on-ubuntu-debian) for enabling comma python modules.
+Refer to [https://github.com/acfr/comma/wiki/csv csv] for the motivation behind the module and to [https://github.com/acfr/snark/wiki/Snark-%28and-comma%29-for-dummies%2C-on-ubuntu-debian snark (and comma) for dummies, on Ubuntu/Debian] for enabling comma python modules.
 
 The csv module provides some basic functionality for processing csv-style ascii and binary streams in python. Its implementation relies on numpy package for describing data structures as well as reading and writing csv streams. 
 
@@ -8,9 +8,9 @@ Two classes are provided:
 * <b>struct</b>: creating data structures
 * <b>stream</b>: reading and writing csv-style streams
 
-# creating data structures
+== creating data structures ==
 
-## basic
+=== basic ===
 
 An object of type comma.csv.struct represents the meaning and type of data contained in a csv stream. As such, the user is required to provide field names and their numpy types when creating these objects. For instance, a struct for representing timestamped coordinates of a 3d point can be created like this:
 
@@ -25,25 +25,25 @@ http://docs.scipy.org/doc/numpy/user/basics.rec.html
 
 http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html
 
-Alternatively, one can make use of ```comma.csv.format.to_numpy``` function to convert comma format string to numpy types:
+Alternatively, one can make use of <code>comma.csv.format.to_numpy</code> function to convert comma format string to numpy types:
 
 ```python
 import comma
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
 ```
 
-Note that ```event_t``` represents a type; it does not contain any data. It can be used in place of numpy dtype, for instance, to instantiate numpy arrays:
+Note that <code>event_t</code> represents a type; it does not contain any data. It can be used in place of numpy dtype, for instance, to instantiate numpy arrays:
 
 ```python
 import comma
 import numpy as np
 event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-events = np.empty( 10, dtype=event_t ) # create an array of 10 objects of type event_t
+events = np.empty( 10, dtype=event_t ) # create an array of 10 objects of type event_t.dtype
 ```
 
-## hierarchical
+=== hierarchical ===
 
-Types defined with ```comma.csv.struct``` can be used along with numpy types to describe the types of fields in other data structures. For instance, the definition of record_t below uses event_t and observer_t defined previously:
+Types defined with <code>comma.csv.struct</code> can be used along with numpy types to describe the types of fields in other data structures. For instance, the definition of <code>record_t</code> below uses <code>event_t</code> and <code>observer_t</code> defined previously:
 
 ```python
 import comma
@@ -52,13 +52,14 @@ observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui'
 record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 ```
 
-A csv stream for the data described by type ```record_t``` will have fields ```observer/name,observer/id,event/t,event/x,event/y,event/z``` and format ```s[10],ui,t,3d```. Complex hierarchical types can be created this way.
+A csv stream for the data of type <code>record_t</code> will have fields
+<code>observer/name,observer/id,event/t,event/x,event/y,event/z</code> and format <code>s[10],ui,t,3d</code>. Complex hierarchical types can be created this way.
 
-# defining streams
+== defining streams ==
 
-## simple streams
+=== simple streams ===
 
-The following command defines a csv stream for data of type ```record_t```:
+The following command defines a csv stream for data of type <code>record_t</code>:
 
 ```python
 import comma
@@ -69,15 +70,15 @@ record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 record_stream = comma.csv.stream( record_t )
 ```
 
-By default, it is an ascii stream with entries delimited by a comma. The latter can be changed by specifying ```delimiter``` keyword, e.g. 
+By default, it is an ascii stream with entries delimited by a comma. The latter can be changed by specifying <code>delimiter</code> keyword, e.g. 
 
 ```python
 record_stream = comma.csv.stream( record_t, delimiter='|', precision=4 )
 ```
 
-Precision of the floating point output is controlled by ```precision``` keyword, which by default is set to 12.
+Precision of the floating point output is controlled by <code>precision</code> keyword, which by default is set to 12.
 
-For a binary stream, set ```binary``` keyword to ```True```, e.g. 
+For a binary stream, set <code>binary</code> keyword to <code>True</code>, e.g. 
 
 ```python
 import comma
@@ -88,16 +89,16 @@ record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 record_stream = comma.csv.stream( record_t, binary=True )
 ```
 
-By default, the source of the stream is stdin and the target is stdout. If the user wishes to read data from a file and/or write to another file, set ```source``` and ```target``` keywords to the suitable file objects, e.g.
+By default, the source of the stream is stdin and the target is stdout. If the user wishes to read data from a file and/or write to another file, set <code>source</code> and <code>target</code> keywords to the suitable file objects, e.g.
 ```python
 record_stream = comma.csv.stream( record_t, binary=True, source=open( 'input.bin', 'r' ), target=open( 'output.bin', 'w' ), flush=True )
 ```
 
-The ```flush``` keyword used above ensures the output stream is flushed (by default, the output is buffered).
+The <code>flush</code> keyword used above ensures the output stream is flushed (by default, the output is buffered).
 
-## streams with extra fields or mixed fields
+=== streams with extra fields or mixed fields ===
 
-An input stream where the csv data matches the fields of a ```struct``` type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate ```fields``` keyword ( and ```format``` if the stream is binary) when creating a stream. For instance,
+An input stream where the csv data matches the fields of a <code>struct</code> type is simple. However, it is common to have streams that have more fields when required or where the expected fields are in the wrong order. To deal with such streams, one needs to specify the appropriate <code>fields</code> keyword ( and <code>format</code> if the stream is binary) when creating a stream. For instance,
 
 ```python
 import comma
@@ -110,30 +111,30 @@ format = ','.join( comma.csv.format.to_numpy( 't,3d,t,s[10],2i,ui' ) )
 record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 ```
 
-defines a binary stream of format ```t,3d,t,s[10],2i,ui``` (specified by ```format``` keyword) where the positions of the expected fields are given by ```fields``` keyword. Omitting ```format``` keyword would create an ascii stream.
+defines a binary stream of format <code>t,3d,t,s[10],2i,ui</code> (specified by <code>format</code> keyword) where the positions of the expected fields are given by <code>fields</code> keyword. Omitting <code>format</code> keyword would create an ascii stream.
 
-# reading and writing data
+== reading and writing data ==
 
-## reading
+=== reading ===
 
-The following command will read a single record from ```record_stream``` and save it in a 1d numpy array ```record```:
+The following command will read a single record from <code>record_stream</code> and save it in a 1d numpy array <code>record</code>:
 
 ```python
 record = record_stream.read( size=1 )
 ```
 
-In general, the ```size``` keyword tells ```read``` how many records to read. The dtype of elements in ```record``` is the same as ```record_t.dtype``` and the number of elements equals or is less than ```size``` (it will be less than ```size``` if the stream ends before the specified number of records is read). If ```size``` is not given, ```read``` will attempt to read as many records as is necessary to fill the 64Kb buffer. When reading from a file, all records can be read at once by using ```size=-1```. For instance, 
+In general, the <code>size</code> keyword tells <code>read()</code> how many records to read. The dtype of elements in <code>record</code> is the same as <code>record_t.dtype</code> and the number of elements equals or is less than <code>size</code> (it will be less than <code>size</code> if the stream ends before the specified number of records is read). If <code>size</code> is not given, <code>read()</code> will attempt to read as many records as is necessary to fill the 64Kb buffer. When reading from a file, all records can be read at once by using <code>size=-1</code>. For instance, 
 
 ```python
 record_stream = comma.csv.stream( record_t, source=open( 'input.csv', 'r' ) )
 records = record_stream.read( size=-1 )
 ```
 
-will read all records from file 'input.csv'.
+will read all records from file input.csv.
 
-## processing and writing
+=== processing and writing ===
 
-The records contained in ```records``` can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands
+The records contained in <code>records</code> can be manipulated in the usual way as any numpy array. For instance, one can apply the following commands
 
 ```python
 record_stream = comma.csv.stream( record_t, source=open( 'input.csv', 'r' ), target=open( 'output.csv', 'w' ) )
@@ -147,9 +148,9 @@ to add 1 second to the time and subtract 0.1 from the x-coordinate of every even
 record_stream.write( records )
 ```
 
-## iterating over input stream records
+=== iterating over input stream records ===
 
-To iterate over an input stream, make use of ```iter()``` as follows:
+To iterate over an input stream, make use of <code>iter()</code> as follows:
 
 ```python
 record_stream = comma.csv.stream( record_t )
@@ -159,12 +160,12 @@ for records in record_stream.iter():
   record_stream.write( records )
 ```
 
-```iter()``` accepts ```size``` keyword with the same meaning as in ```read()```. By default, it will try to read many records at once. To read records one by one, use ```iter( size=1 )```.
+<code>iter()</code> accepts <code>size</code> keyword with the same meaning as in <code>read()</code>. By default, it will try to read many records at once. To read records one by one, use <code>iter( size=1 )</code>.
 
 
-# comments
+== comments ==
 
-## the effect of size keyword
+=== the effect of size keyword ===
 
 Suppose the input stream contains the following
 
@@ -205,9 +206,9 @@ reads points in batches of three and, therefore, yields
 3
 ```
 
-Note that the last read ```points``` contains only two elements.
+Note that the last read <code>points</code> contains only two elements.
 
-## arrays as part of records
+=== arrays as part of records ===
 
 Suppose the input stream starts like this
 
@@ -237,7 +238,7 @@ yields
 20150101T000000.123456,0.0,0.0,0.0,0.0,0.0,0.0
 ```
 
-## concise fields
+=== concise fields ===
 
 It is not necessary to spell out the full path of the fields if they follow the default order, that is the order used in the definition. For instance, 
 
@@ -251,11 +252,11 @@ timestamped_position_t = comma.csv.struct( 't,position', 'datetime64[us]', posit
 input_stream = comma.csv.stream( timestamped_position_t, fields='position/orientation,position/coordinates,t' )
 ```
 
-defines a stream with fields ```position/orientation/yaw,position/coordinates/x,position/coordinates/y,t```.
+defines a stream with fields <code>position/orientation/yaw,position/coordinates/x,position/coordinates/y,t</code>.
 
-## tied input and output streams
+=== tied input and output streams ===
 
-It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. This capability is illustrated in the example below.
+It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using <code>tied</code> keyword. This capability is illustrated in the example below.
 
 Copy and save the following code in a file called attach-min-max:
 
@@ -304,6 +305,6 @@ yields
 -3,1,-4,ghi,nothing,20150303T030300.123456,5,10,20,-4,5
 ```
 
-## performance
+== performance ==
 
-Python utilities using ```comma.csv.stream``` are generally 15 times slower than the equivalent c++ utilities (both binary and ascii), provided that a large enough size is used when reading (the default size is usually sufficient). A moderate degradation in performance (a factor of a few) may be expected if size=1 is used.
+Python utilities using <code>comma.csv.stream</code> are generally 15 times slower than the equivalent c++ utilities (both binary and ascii), provided that a large enough size is used when reading (the default size is usually sufficient). A moderate degradation in performance (a factor of a few) may be expected if size=1 is used.
