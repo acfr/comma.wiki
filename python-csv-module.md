@@ -255,9 +255,10 @@ defines a stream with fields ```position/orientation/yaw,position/coordinates/x,
 
 ## tied input and output streams
 
-It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. For example,
+It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. For example, copy and save the following code in a file called add-min-max:
 
 ```python
+#!/usr/bin/python
 import comma
 import numpy as np
 
@@ -276,6 +277,28 @@ for i, events in enumerate( input_stream.iter() ):
   output['max'] = np.max( events['coordinates'].view( '3float64' ), axis=1 )
   output['min'] = np.min( events['coordinates'].view( '3float64' ), axis=1 )
   output_stream.write( output )
+```
+
+and create a file called input with the following content:
+
+```
+-1,1.0,-2.0,abc,nothing,20130101T010100.123456,3.0,10,20
+-2,1.0,-3.0,def,nothing,20140202T020200.123456,4.0,10,20
+-3,1.0,-4.0,ghi,nothing,20150303T030300.123456,5.0,10,20
+```
+
+then executing
+
+```
+cat input.var |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./add_min_max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
+```
+
+yields
+
+```
+-1,1,-2,abc,nothing,20130101T010100.123456,3,10,20,3,-2
+-2,1,-3,def,nothing,20140202T020200.123456,4,10,20,4,-3
+-3,1,-4,ghi,nothing,20150303T030300.123456,5,10,20,5,-4
 ```
 
 ## performance
