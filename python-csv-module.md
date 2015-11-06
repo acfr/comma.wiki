@@ -292,6 +292,7 @@ and create a file called input.csv with the following content:
 Then, executing
 
 ```
+chmod u+x attach-min-max
 cat input.csv |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./attach-min-max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
 ```
 
