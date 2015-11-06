@@ -255,7 +255,9 @@ defines a stream with fields ```position/orientation/yaw,position/coordinates/x,
 
 ## tied input and output streams
 
-It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. For example, copy and save the following code in a file called add-min-max:
+It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. This capability is illustrated in the example below.
+
+Copy and save the following code in a file called add-min-max:
 
 ```python
 #!/usr/bin/python
