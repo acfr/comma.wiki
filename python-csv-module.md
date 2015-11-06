@@ -271,13 +271,13 @@ fields = ',coordinates/y,coordinates/z,,,t,coordinates/x,,'
 format = ','.join( comma.csv.format.to_numpy( 'i,d,d,s[3],s[7],t,d,ui,ui' ) )
 input_stream = comma.csv.stream( event_t, fields=fields, format=format )
 
-output_t = comma.csv.struct( 'max,min', 'float64', 'float64' )
+output_t = comma.csv.struct( 'min,max', 'float64', 'float64' )
 output_stream = comma.csv.stream( output_t, binary=True, tied=input_stream )
 
 for i, events in enumerate( input_stream.iter() ):
   output = np.empty( events.size, dtype=output_t )
-  output['max'] = np.max( events['coordinates'].view( '3float64' ), axis=1 )
   output['min'] = np.min( events['coordinates'].view( '3float64' ), axis=1 )
+  output['max'] = np.max( events['coordinates'].view( '3float64' ), axis=1 )
   output_stream.write( output )
 ```
 
