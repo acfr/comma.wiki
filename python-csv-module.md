@@ -292,7 +292,7 @@ and create a file called input with the following content:
 then executing
 
 ```
-cat input.var |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./add_min_max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
+cat input |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./add_min_max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
 ```
 
 yields
