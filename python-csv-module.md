@@ -253,6 +253,13 @@ input_stream = comma.csv.stream( timestamped_position_t, fields='position/orient
 
 defines a stream with fields ```position/orientation/yaw,position/coordinates/x,position/coordinates/y,t```.
 
+## tied input and output streams
+
+It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. For example,
+
+```python
+```
+
 ## performance
 
 Python utilities using ```comma.csv.stream``` are generally 15 times slower than the equivalent c++ utilities (both binary and ascii), provided that a large enough size is used when reading (the default size is usually sufficient). A moderate degradation in performance (a factor of a few) may be expected if size=1 is used.
