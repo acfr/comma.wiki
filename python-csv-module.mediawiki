@@ -59,14 +59,9 @@ A csv stream for the data of type <code>record_t</code> will have fields
 
 === simple streams ===
 
-The following command defines a csv stream for data of type <code>record_t</code>:
+With the above definition of <code>record_t</code>, the following command defines a csv stream for data of type <code>record_t</code>:
 
 ```python
-import comma
-event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
-record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
-
 record_stream = comma.csv.stream( record_t )
 ```
 
@@ -81,11 +76,6 @@ Precision of the floating point output is controlled by <code>precision</code> k
 For a binary stream, set <code>binary</code> keyword to <code>True</code>, e.g. 
 
 ```python
-import comma
-event_t = comma.csv.struct( 't,x,y,z', *comma.csv.format.to_numpy( 't,3d' ) )
-observer_t = comma.csv.struct( 'name,id', *comma.csv.format.to_numpy( 's[10],ui' ) )
-record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
-
 record_stream = comma.csv.stream( record_t, binary=True )
 ```
 
