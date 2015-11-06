@@ -258,6 +258,24 @@ defines a stream with fields ```position/orientation/yaw,position/coordinates/x,
 It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. For example,
 
 ```python
+import comma
+import numpy as np
+
+point_t = comma.csv.struct( 'x,y,z', *comma.csv.format.to_numpy( '3d' ) )
+event_t = comma.csv.struct( 't,coordinates', *comma.csv.format.to_numpy( 't' ), point_t )
+
+fields = ',coordinates/y,coordinates/z,,,time,coordinates/x,,'
+format = ','.join( comma.csv.format.to_numpy( 'i,d,d,s[3],s[7],t,d,ui,ui' ) )
+input_stream = comma.csv.stream( event_t, fields=fields, format=format )
+
+output_t = comma.csv.struct( 'max,flag', *comma.csv.format.to_numpy( 'd,ui' ) )
+output_stream = comma.csv.stream( output_t, binary=True, tied=input_stream )
+
+for i, events in enumerate( input_stream.iter() ):
+  output = np.empty( events.size, dtype=output_t )
+  output['max'] = np.max( events['coordinates'].view( '3f8' ), axis=1 )
+  output['flag'] = i
+  output_stream.write( output )
 ```
 
 ## performance
