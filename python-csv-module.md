@@ -264,7 +264,7 @@ import numpy as np
 point_t = comma.csv.struct( 'x,y,z', 'float64', 'float64', 'float64' )
 event_t = comma.csv.struct( 't,coordinates', 'datetime64[us]', point_t )
 
-fields = ',coordinates/y,coordinates/z,,,time,coordinates/x,,'
+fields = ',coordinates/y,coordinates/z,,,t,coordinates/x,,'
 format = ','.join( comma.csv.format.to_numpy( 'i,d,d,s[3],s[7],t,d,ui,ui' ) )
 input_stream = comma.csv.stream( event_t, fields=fields, format=format )
 
