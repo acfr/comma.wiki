@@ -257,7 +257,7 @@ defines a stream with fields ```position/orientation/yaw,position/coordinates/x,
 
 It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using ```tied``` keyword. This capability is illustrated in the example below.
 
-Copy and save the following code in a file called add-min-max:
+Copy and save the following code in a file called attach-min-max:
 
 ```python
 #!/usr/bin/python
@@ -292,7 +292,7 @@ and create a file called input with the following content:
 then executing
 
 ```
-cat input |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./add_min_max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
+cat input |  csv-to-bin i,2d,s[3],s[7],t,d,2ui | ./attach-min-max | csv-from-bin i,2d,s[3],s[7],t,d,2ui,2d
 ```
 
 yields
