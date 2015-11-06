@@ -243,10 +243,10 @@ It is not necessary to spell out the full path of the fields if they follow the 
 
 ```python
 import comma
-coordinates_t = comma.csv.struct( 'x,y', *comma.csv.format.to_numpy( '2d' ) )
-orientation_t = comma.csv.struct( 'yaw', *comma.csv.format.to_numpy( 'd' ) )
+coordinates_t = comma.csv.struct( 'x,y', 'float64', 'float64' )
+orientation_t = comma.csv.struct( 'yaw', 'float64' )
 position_t = comma.csv.struct( 'coordinates,orientation', coordinates_t, orientation_t )
-timestamped_position_t = comma.csv.struct( 't,position', *comma.csv.format.to_numpy( 't' ), position_t )
+timestamped_position_t = comma.csv.struct( 't,position', 'datetime64[us]', position_t )
 
 input_stream = comma.csv.stream( timestamped_position_t, fields='position/orientation,position/coordinates,t' )
 ```
@@ -261,14 +261,14 @@ It is sometimes desirable to pass the records read from input stream to output s
 import comma
 import numpy as np
 
-point_t = comma.csv.struct( 'x,y,z', *comma.csv.format.to_numpy( '3d' ) )
-event_t = comma.csv.struct( 't,coordinates', *comma.csv.format.to_numpy( 't' ), point_t )
+point_t = comma.csv.struct( 'x,y,z', 'float64', 'float64', 'float64' )
+event_t = comma.csv.struct( 't,coordinates', 'datetime64[us]', point_t )
 
 fields = ',coordinates/y,coordinates/z,,,time,coordinates/x,,'
 format = ','.join( comma.csv.format.to_numpy( 'i,d,d,s[3],s[7],t,d,ui,ui' ) )
 input_stream = comma.csv.stream( event_t, fields=fields, format=format )
 
-output_t = comma.csv.struct( 'max,min', *comma.csv.format.to_numpy( '2d' ) )
+output_t = comma.csv.struct( 'max,min', 'float64', 'float64' )
 output_stream = comma.csv.stream( output_t, binary=True, tied=input_stream )
 
 for i, events in enumerate( input_stream.iter() ):
