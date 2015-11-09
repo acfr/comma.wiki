@@ -1,6 +1,6 @@
 This guide has been tested on Ubuntu 13.04.
 
-* apt-get install build-essential perl python python-dev git libz2-dev cmake-curses-gui cmake libzmq-dev socat
+* apt-get install build-essential perl python python-dev git libbz2-dev cmake-curses-gui cmake libzmq-dev socat
 
 To use the Python libraries, you will also need to install:
 * Debian/Ubuntu:
