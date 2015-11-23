@@ -315,7 +315,7 @@ for r in s.iter( size=1 ):
   s.write( r )
 ```
 
-yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],i,t</code> contains
+yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],i,t</code> becomes
 
 ```
 ,1,19700101T000000
