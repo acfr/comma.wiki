@@ -296,7 +296,7 @@ yields
 ```
 === missing fields ===
 
-If some of the expected fields are not present in the input stream, these missing fields will be populated with zero values (a blank string '' is used for string types and the zero epoch in local time zone for the time type). For instance, on an input stream
+If some of the expected fields are not present in the input stream, these missing fields will be populated with zero values (a blank string is used for string types and the zero epoch in local time zone for the time type). For instance, on an input stream
 
 ```
 ,,1
