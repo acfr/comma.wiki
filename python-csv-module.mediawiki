@@ -296,7 +296,33 @@ yields
 ```
 === missing fields ===
 
-If some of the expected fields are not present in the input stream, these missing fields will be populated with zero values.
+If some of the expected fields are not present in the input stream, these missing fields will be populated with zero values (a blank string '' is used for string types and the zero epoch in local time zone for the time type). For instance, on an input stream
+
+```
+,,1
+,,2
+,,3
+```
+
+converted to the binary format with <code>csv-to-bin t,s[2],i</code>, the following code 
+
+```
+import comma
+t = comma.csv.struct( 's,x,t', 'S2', 'i4', 'datetime64[us]' )
+s = comma.csv.stream( t, fields=',,x', format='datetime64[us],S2,i4' )
+
+for r in s.iter( size=1 ):
+  s.write( r )
+```
+
+yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],i,t</code> contains
+
+```
+,1,19700101T000000
+,2,19700101T000000
+,3,19700101T000000
+```
+
 
 == performance ==
 
