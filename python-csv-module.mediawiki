@@ -304,7 +304,7 @@ If some of the expected fields are not present in the input stream, these missin
 3
 ```
 
-converted to the binary format with <code>csv-to-bin t,s[2],i</code>, the following code 
+converted to the binary format with <code>csv-to-bin i</code>, the following code 
 
 ```
 import comma
@@ -316,7 +316,7 @@ for r in s.iter( size=1 ):
   s.write( r )
 ```
 
-yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],i,t</code> becomes
+yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],2i,t</code> becomes
 
 ```
 ,1,0,19700101T000000
