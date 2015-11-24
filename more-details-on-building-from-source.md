@@ -24,6 +24,10 @@ To use the Python libraries, you will also need to install:
 # building on other platforms
 ## red pitaya
 ### getting compiler
+install arm compiler with gnueabihf
+    sudo apt-get install gcc-arm-linux-gnueabihf
+    sudo apt-get install g++-arm-linux-gnueabihf
+
 ### building boost
 ### building comma
 ### installing on the board
