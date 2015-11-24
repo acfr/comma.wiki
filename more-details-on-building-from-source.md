@@ -54,4 +54,12 @@ build boost, this step can take some time
     b2 stage --build-dir=$HOME/build/arm toolset=gcc-arm --stagedir=/stage/arm/ --without-python --without-thread --without-coroutine --without-context --without-iostreams
 
 ### building comma
+Cross compiling comma is similar to normal build but with enabling option USER_ARM_TOOLCHAIN from command line the first time you run ccmake (after that you can run ccmake .)
+
+    mkdir ~/build/arm/comma
+    cd ~/build/arm/comma
+    rm * -r
+    ccmake -DUSE_ARM_TOOLCHAIN=ON ~/src/comma
+    make -j6
+
 ### installing on the board
