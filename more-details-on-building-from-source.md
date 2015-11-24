@@ -25,6 +25,7 @@ To use the Python libraries, you will also need to install:
 ## red pitaya
 ### getting compiler
 install arm compiler with gnueabihf
+
     sudo apt-get install gcc-arm-linux-gnueabihf
     sudo apt-get install g++-arm-linux-gnueabihf
 
