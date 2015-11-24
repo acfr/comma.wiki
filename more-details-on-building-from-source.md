@@ -24,11 +24,34 @@ To use the Python libraries, you will also need to install:
 # building on other platforms
 ## red pitaya
 ### getting compiler
-install arm compiler with gnueabihf
+Install arm compiler with gnueabihf
 
     sudo apt-get install gcc-arm-linux-gnueabihf
     sudo apt-get install g++-arm-linux-gnueabihf
 
 ### building boost
+Download and extract boost library from boost.org e.g tp ~Downloads/boost_1_57_0; then , and run it with the parameters as below (if any module doesn't build you can use --without-<module> to turn it off)
+
+Setup build config to use the arm compiler
+
+    echo 'using gcc : arm : arm-linux-gnueabihf-g++ ;' >~/user-config.jam
+
+Install b2 for building boost. bootstrap sets environment variable and is needed for next steps.
+
+    cd ~/Downloads/boost_1_57_0/tools/build/
+    ./bootstrap.sh
+    sudo ./b2 install --prefix=/usr/local/
+
+Setup build and stage directories. stage directory should match the one in arm.toolchain.cmake
+
+    mkdir -p ~/build/arm/boost
+    sudo mkdir -p /stage/arm/lib
+    sudo chown $USER:$USER /stage/arm/lib
+
+build boost, this step can take some time
+
+    cd ~/Downloads/boost_1_57_0/
+    b2 stage --build-dir=$HOME/build/arm toolset=gcc-arm --stagedir=/stage/arm/ --without-python --without-thread --without-coroutine --without-context --without-iostreams
+
 ### building comma
 ### installing on the board
