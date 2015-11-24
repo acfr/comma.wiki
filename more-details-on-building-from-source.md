@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+  * [building on linux](#building-on-linux)
+  * [building on other platforms](#building-on-other-platforms)
+    * [red pitaya](#red-pitaya)
+      * [getting compiler](#getting-compiler)
+      * [building boost](#building-boost)
+      * [building comma](#building-comma)
+      * [installing on the board](#installing-on-the-board)
+
+
 This guide has been tested on Ubuntu 13.04, but should work on later versions of ubuntu as well as debian
 
 # building on linux
