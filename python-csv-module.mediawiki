@@ -323,6 +323,9 @@ yields a binary stream which upon converting back to ascii format with <code>csv
 ,3,19700101T000000
 ```
 
+=== local time zone ===
+
+By default, the time imported from the input stream is converted to the local time zone.
 
 == performance ==
 
