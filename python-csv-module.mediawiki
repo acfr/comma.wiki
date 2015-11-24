@@ -356,7 +356,7 @@ where the time offset of the local time zone is +11 hours. A convenience functio
 ```
 import comma
 
-comma.csv.time.zone( 'UTC' )
+comma.csv.time.zone( 'UTC' ) # set time zone to UTC
 
 t = comma.csv.struct( 't', 'datetime64[us]' )
 s = comma.csv.stream( t )
