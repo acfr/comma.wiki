@@ -63,3 +63,17 @@ Cross compiling comma is similar to normal build but with enabling option USER_A
     make -j6
 
 ### installing on the board
+For testing you can copy a comma application to /tmp directory on board
+
+    scp bin/csv-from-bin root@192.168.1.100
+    
+You can login and run the app or run it remotely
+
+    ssh root@192.168.1.100 'echo a | /tmp/csv-from-bin ub '
+
+To copy it to disk you need to enable writing
+
+    ssh root@192.168.1.100
+    rw
+    sudo cp /tmp/csv-from-bin /opt/redpitaya/bin
+    ro
