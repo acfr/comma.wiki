@@ -325,7 +325,52 @@ yields a binary stream which upon converting back to ascii format with <code>csv
 
 === local time zone ===
 
-By default, the time imported from the input stream is converted to the local time zone.
+By default, the time imported from the input stream is converted to the local time zone. For instance, feeding input stream
+
+```
+20140101T000000
+20150101T000000
+```
+
+to 
+
+```
+import comma
+
+t = comma.csv.struct( 't', 'datetime64[us]' )
+s = comma.csv.stream( t )
+
+for r in s.iter( size=1 ):
+  print r['t'][0]
+```
+
+yields
+
+```
+2014-01-01T00:00:00.000000+1100
+2015-01-01T00:00:00.000000+1100
+```
+
+where the time offset of the local time is +11 hours. A convenience function to change the time zone used by python is provided in <code>comma.csv.time</code> module and needs to be invoked before reading from a stream. For instance, feeding the same input stream to
+
+```
+import comma
+
+comma.csv.time.zone( 'UTC' )
+
+t = comma.csv.struct( 't', 'datetime64[us]' )
+s = comma.csv.stream( t )
+
+for r in s.iter( size=1 ):
+  print r['t'][0]
+```
+
+yields
+
+```
+2014-01-01T00:00:00.000000+0000
+2015-01-01T00:00:00.000000+0000
+```
 
 == performance ==
 
