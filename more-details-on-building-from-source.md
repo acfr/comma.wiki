@@ -30,7 +30,7 @@ Install arm compiler with gnueabihf
     sudo apt-get install g++-arm-linux-gnueabihf
 
 ### building boost
-Download and extract boost library from boost.org e.g tp ~Downloads/boost_1_57_0; then , and run it with the parameters as below (if any module doesn't build you can use --without-<module> to turn it off)
+Download and extract boost library from boost.org e.g tp ~Downloads/boost_1_57_0; and run build it as below (if any module doesn't build you can use --without-<module> to turn it off)
 
 Setup build config to use the arm compiler
 
