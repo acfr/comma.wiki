@@ -63,6 +63,9 @@ Cross compiling comma is similar to normal build but with enabling option USER_A
     make -j6
 
 ### installing on the board
+
+TODO: to elaborate, once better installation scripts or cmake files implemented.
+
 For testing you can copy a comma application to /tmp directory on board
 
     scp bin/csv-from-bin root@192.168.1.100
