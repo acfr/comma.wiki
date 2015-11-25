@@ -82,7 +82,7 @@ TODO: to elaborate, once better installation scripts or cmake files implemented.
 
 For testing you can copy a comma application to /tmp directory on board
 
-    scp bin/csv-from-bin root@192.168.1.100
+    scp bin/csv-from-bin root@192.168.1.100:/tmp
     
 You can login and run the app or run it remotely
 
@@ -94,3 +94,20 @@ To copy it to disk you need to enable writing
     rw
     sudo cp /tmp/csv-from-bin /opt/redpitaya/bin
     ro
+
+#### installing comma and boost
+Enable writing on the disk
+
+    ssh root@192.168.1.100 rw
+
+Copy boost library to opt lib
+
+    scp /stage/arm/lib/libboost*so* root@192.168.1.100:/opt/redpitaya/lib
+
+Copy comma files to bin
+
+    scp $HOME/build/arm/comma/bin/* root@192.168.1.100:/opt/redpitaya/bin
+
+Change back to readonly
+
+    ssh root@redpitaya "killall nginx; ro"
