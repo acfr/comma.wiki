@@ -36,10 +36,12 @@ To use the Python libraries, you will also need to install:
 # building on other platforms
 ## red pitaya
 ### getting compiler
-Install arm compiler with gnueabihf
+On Ubuntu, install arm compiler with gnueabihf:
 
     sudo apt-get install gcc-arm-linux-gnueabihf
     sudo apt-get install g++-arm-linux-gnueabihf
+
+If someone knows how to install it on Debian, please tell us.
 
 ### building boost
 Download and extract boost library from boost.org e.g to ~/Downloads/boost_1_57_0; and run build it as below (if any module doesn't build you can use --without-<module> to turn it off)
