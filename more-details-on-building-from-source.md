@@ -102,11 +102,12 @@ Enable writing on the disk
 
 Copy boost library to opt lib
 
-    scp /stage/arm/lib/libboost*so* root@192.168.1.100:/opt/redpitaya/lib
+    scp /stage/arm/lib/libboost*so* root@192.168.1.100:/usr/local/lib
 
-Copy comma files to bin
+Copy comma files to bin/lib
 
-    scp $HOME/build/arm/comma/bin/* root@192.168.1.100:/opt/redpitaya/bin
+    scp $HOME/build/arm/comma/bin/* root@192.168.1.100:/usr/local/bin
+    scp $HOME/build/arm/comma/lib/* root@192.168.1.100:/usr/local/lib
 
 Change back to readonly
 
