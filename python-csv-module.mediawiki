@@ -230,7 +230,7 @@ yields
 
 === concise fields ===
 
-Usually, full xpath of each field needs to be provided to identify the field in a hierarchical struct. This may become tedious if there are many fields with deep hierarchy. Fortunately, if several adjacent fields follow the order used in the definition of the struct, only the field name of the parent need to be given. It will automatically be expanded to individual fields. For instance,
+Normally, full xpath of each field needs to be provided to identify the field in a hierarchical struct. This may become tedious if there are many fields with deep hierarchy. Fortunately, if several adjacent fields follow the order used in the definition of the struct, only the field name of the parent need to be given. It will automatically be expanded to individual fields. For instance,
 
 ```python
 import comma
