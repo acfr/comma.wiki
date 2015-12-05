@@ -244,7 +244,7 @@ input_stream = comma.csv.stream( timestamped_position_t, fields='position,t' )
 
 defines a stream with fields <code>position/coordinates/x,position/coordinates/y,position/orientation/yaw,t</code>.
 
-Alternatively, if leaves of the full xpath of the required fields are unambiguous, it is possible to use the leaves instead of the full xpath fields provided that <code>full_xpath</code> keyword is set to <code>True</code> (by default, it is set to <code>False</code>). For instance,
+Alternatively, if leaves of the full xpath of the required fields are unambiguous, it is possible to use the leaves instead of the full xpath fields provided that <code>full_xpath</code> keyword is set to <code>False</code> (by default, it is set to <code>True</code>). For instance,
 
 ```python
 import comma
