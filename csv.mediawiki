@@ -172,6 +172,7 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-calc''': column-wise operations on csv files: min, max, mean, stderr, diameter, etc
 * '''csv-cast''': take binary in given format, output binary in another format
 * '''csv-crc''': append/check/strip crc field
+* '''csv-eval''': evaluate expression and append computed values to csv stream
 * '''csv-fields''': convert comma-separated fields to field numbers (to combine with utilities like '''cut''')
 * '''csv-from-bin''': take binary in given format, output ascii csv
 * '''csv-interval''': take intervals and separates them at points of overlap
