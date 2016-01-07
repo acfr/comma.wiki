@@ -74,7 +74,14 @@ Cross compiling comma is similar to normal build but with enabling option USER_A
     cd ~/build/arm/comma
     rm * -r
     ccmake -DUSE_ARM_TOOLCHAIN=ON ~/src/comma
+    # for simplicity's sake, in ccmake, set INSTALL_BASH_COMPLETION to OFF
     make -j6
+
+Stage comma (if required for building comma-dependent applications)
+
+    mkdir ~/build/arm/stage
+    cd ~/build/arm/comma
+    make install
 
 ### installing on the board
 
