@@ -116,6 +116,11 @@ Copy comma files to bin/lib
     scp $HOME/build/arm/comma/bin/* root@192.168.1.100:/usr/local/bin
     scp $HOME/build/arm/comma/lib/* root@192.168.1.100:/usr/local/lib
 
+After changing libraries location or adding new files we need to run this:
+
+    sudo ldconfig -v
+
 Change back to readonly
 
     ssh root@redpitaya "killall nginx; ro"
+
