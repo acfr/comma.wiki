@@ -84,7 +84,7 @@ Stage comma (if required for building comma-dependent applications)
     make
     cp lib/* /stage/arm/lib
 
-#### installing comma and boost
+#### installing on the board
 Enable writing on the disk
 
     ssh root@192.168.1.100 rw
