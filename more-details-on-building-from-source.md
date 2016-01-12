@@ -79,39 +79,21 @@ Cross compiling comma is similar to normal build but with enabling option USER_A
 
 Stage comma (if required for building comma-dependent applications)
 
-    mkdir ~/build/arm/stage
+    mkdir /stage/arm/lib -p
     cd ~/build/arm/comma
-    make install
-
-### installing on the board
-
-TODO: to elaborate, once better installation scripts or cmake files implemented.
-
-For testing you can copy a comma application to /tmp directory on board
-
-    scp bin/csv-from-bin root@192.168.1.100:/tmp
-    
-You can login and run the app or run it remotely
-
-    ssh root@192.168.1.100 'echo a | /tmp/csv-from-bin ub '
-
-To copy it to disk you need to enable writing
-
-    ssh root@192.168.1.100
-    rw
-    sudo cp /tmp/csv-from-bin /opt/redpitaya/bin
-    ro
+    make
+    cp lib/* /stage/arm/lib
 
 #### installing comma and boost
 Enable writing on the disk
 
     ssh root@192.168.1.100 rw
 
-Copy boost library to opt lib
+Copy boost library to board's lib directory
 
     scp /stage/arm/lib/libboost*so* root@192.168.1.100:/usr/local/lib
 
-Copy comma files to bin/lib
+Copy comma files to board's bin and lib directories
 
     scp $HOME/build/arm/comma/bin/* root@192.168.1.100:/usr/local/bin
     scp $HOME/build/arm/comma/lib/* root@192.168.1.100:/usr/local/lib
