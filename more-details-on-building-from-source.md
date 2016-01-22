@@ -77,6 +77,7 @@ Cross compiling comma is similar to normal build but with enabling option USER_A
     # for simplicity's sake, in ccmake, set INSTALL_BASH_COMPLETION to OFF
     make -j6
 
+Make sure BUILD_SHARED_LIBS is ON before making comma.
 Stage comma (if required for building comma-dependent applications)
 
     mkdir /stage/arm/lib -p
@@ -105,4 +106,3 @@ After changing libraries location or adding new files we need to run this:
 Change back to readonly
 
     ssh root@redpitaya "killall nginx; ro"
-
