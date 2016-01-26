@@ -113,7 +113,7 @@ The following command will read a single record from <code>record_stream</code> 
 record = record_stream.read( size=1 )
 ```
 
-In general, the <code>size</code> keyword tells <code>read()</code> how many records to read. The dtype of elements in <code>record</code> is the same as <code>record_t.dtype</code> and the number of elements equals or is less than <code>size</code> (it will be less than <code>size</code> if the stream ends before the specified number of records is read). If <code>size</code> is not given, <code>read()</code> will attempt to read as many records as is necessary to fill the 64Kb buffer. When reading from a file, all records can be read at once by using <code>size=-1</code>. For instance, 
+In general, the <code>size</code> keyword tells <code>read()</code> how many records to read. The dtype of elements in <code>record</code> is the same as <code>record_t.dtype</code> and the number of elements equals or is less than <code>size</code> (it will be less than <code>size</code> if the stream ends before the specified number of records is read). When <code>size</code> is omitted, <code>read()</code> will read one record if the record stream is unbuffered (<code>flush=False</code>) or it will attempt to read as many records as is necessary to fill the 64Kb buffer if the stream is buffered (<code>flush=False</code>, which is the default behaviour). When reading from a file, all records can be read at once by using <code>size=-1</code>. For instance, 
 
 ```python
 record_stream = comma.csv.stream( record_t, source=open( 'input.csv', 'r' ) )
@@ -150,7 +150,9 @@ for records in record_stream.iter():
   record_stream.write( records )
 ```
 
-<code>iter()</code> accepts <code>size</code> keyword with the same meaning as in <code>read()</code>. By default, it will try to read many records at once. To read records one by one, use <code>iter( size=1 )</code>.
+<code>iter()</code> accepts <code>size</code> keyword with the same meaning as in <code>read()</code>. By default, it will try to read many records at once. To read records one by one, use <code>iter( size=1 )</code>. 
+
+In the example above, the same stream is used for input and output. If several streams are used, e.g. one for reading and another for writing, then <code>flush</code> keyword should be applied consistently to all stream to ensure buffered or unbuffered operation.
 
 
 == comments ==
