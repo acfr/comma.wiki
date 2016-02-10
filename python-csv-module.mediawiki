@@ -315,9 +315,9 @@ yields
 If some of the expected values in the input ascii stream are blank, these missing values will be populated with default values (zero for numbers, a blank string for string types, and not-a-date-time for the time type). For instance, on an input stream
 
 ```
-1
-2
-3
+,1,,
+,2,,
+,3,,
 ```
 
 the following code 
