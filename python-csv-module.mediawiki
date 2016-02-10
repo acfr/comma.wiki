@@ -310,34 +310,34 @@ yields
 -2,1,-3,def,nothing,20140202T020200.123456,4,10,20,-3,4
 -3,1,-4,ghi,nothing,20150303T030300.123456,5,10,20,-4,5
 ```
-=== missing values in ascii stream ===
+=== missing fields ===
 
-If some of the expected values in the input ascii stream are blank, these missing values will be populated with default values (zero for numbers, a blank string for string types, and not-a-date-time for the time type). For instance, on an input stream
+If some of the expected fields are not present in the input stream, these missing fields will be populated with zero values (a blank string is used for string types and the zero epoch for the time type). For instance, on an input stream
 
 ```
-,1,,
-,2,,
-,3,,
+1
+2
+3
 ```
 
-the following code 
+converted to the binary format with <code>csv-to-bin i</code>, the following code 
 
 ```
 import comma
 
 t = comma.csv.struct( 's,x,y,t', 'S2', 'i4', 'i4', 'datetime64[us]' )
-s = comma.csv.stream( t, fields='x', use_default_values=True )
+s = comma.csv.stream( t, fields='x', format='i4' )
 
 for r in s.iter( size=1 ):
   s.write( r )
 ```
 
-yields
+yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],2i,t</code> becomes
 
 ```
-,1,0,not-a-date-time
-,2,0,not-a-date-time
-,3,0,not-a-date-time
+,1,0,19700101T000000
+,2,0,19700101T000000
+,3,0,19700101T000000
 ```
 
 === local time zone ===
