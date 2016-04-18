@@ -346,24 +346,41 @@ If some of the expected fields are not present in the input stream, these missin
 3
 ```
 
-converted to the binary format with <code>csv-to-bin i</code>, the following code 
+the following code 
 
-```
+```python
 import comma
 
 t = comma.csv.struct( 's,x,y,t', 'S2', 'i4', 'i4', 'datetime64[us]' )
-s = comma.csv.stream( t, fields='x', format='i4' )
+s = comma.csv.stream( t, fields='x' )
 
 for r in s.iter( size=1 ):
   s.write( r )
 ```
 
-yields a binary stream which upon converting back to ascii format with <code>csv-from-bin s[2],2i,t</code> becomes
+yields
 
 ```
 ,1,0,19700101T000000
 ,2,0,19700101T000000
 ,3,0,19700101T000000
+```
+
+If the default values used for the missing fields are different from zero, they can be specified with <code>default_values</code> keyword when creating the stream. For example,
+```python
+import comma
+
+t = comma.csv.struct( 's,x,y,t', 'S2', 'i4', 'i4', 'datetime64[us]' )
+s = comma.csv.stream( t, fields='x', default_values={ 'y': 1, 't': '20150102T123456' } )
+
+for r in s.iter( size=1 ):
+  s.write( r )
+```
+yields
+```
+,1,1,20150102T123456
+,2,1,20150102T123456
+,3,1,20150102T123456
 ```
 
 === local time zone ===
