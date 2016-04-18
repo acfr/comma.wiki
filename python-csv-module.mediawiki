@@ -288,7 +288,7 @@ defines the same stream as the one above.
 
 === tied input and output streams ===
 
-It is sometimes desirable to pass the records read from input stream to output stream with some extra fields attached at the end. This is accomplished by using <code>tied</code> keyword. This capability is illustrated in the example below.
+It is sometimes desirable to pass the records from the input stream to the output with some extra fields attached at the end. This is accomplished by using <code>tied</code> keyword. This capability is illustrated in the example below.
 
 Copy and save the following code in a file called attach-min-max:
 
