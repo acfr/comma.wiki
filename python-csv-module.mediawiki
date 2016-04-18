@@ -55,6 +55,32 @@ record_t = comma.csv.struct( 'observer,event', observer_t, event_t )
 A csv stream for the data of type <code>record_t</code> will have fields
 <code>observer/name,observer/id,event/t,event/x,event/y,event/z</code> and format <code>s[10],ui,t,3d</code>. Complex hierarchical types can be created this way.
 
+=== creating and manipulating struct objects ===
+
+A 1d numpy array of the dtype defined by <code>record_t</code> can be defined by
+```python
+size = 10
+records = record_t(size)
+```
+where <code>size</code> is the number of records in the array (note that the fields of records are not assigned any particular values). When size is omitted, a 1d array with one record is created. Such an array can be converted to a tuple as follows
+```python
+record = record_t()
+record_t.to_tuple(record)
+```
+For example,
+```python
+color_t = comma.csv.struct( 'r,g,b', *comma.csv.format.to_numpy( '3ub' ) )
+color = color_t()
+color['r']=1
+color['g']=2
+color['b']=3
+color_t.to_tuple(color)
+```
+yields
+```
+(1, 2, 3)
+```
+
 == defining streams ==
 
 === simple streams ===
