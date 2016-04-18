@@ -354,7 +354,7 @@ import comma
 t = comma.csv.struct( 's,x,y,t', 'S2', 'i4', 'i4', 'datetime64[us]' )
 s = comma.csv.stream( t, fields='x' )
 
-for r in s.iter( size=1 ):
+for r in s.iter():
   s.write( r )
 ```
 
@@ -373,7 +373,7 @@ import comma
 t = comma.csv.struct( 's,x,y,t', 'S2', 'i4', 'i4', 'datetime64[us]' )
 s = comma.csv.stream( t, fields='x', default_values={ 'y': 1, 't': '20150102T123456' } )
 
-for r in s.iter( size=1 ):
+for r in s.iter():
   s.write( r )
 ```
 yields
