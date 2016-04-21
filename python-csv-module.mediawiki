@@ -129,7 +129,7 @@ record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 
 defines a binary stream of format <code>t,3d,t,s[10],2i,ui</code> (specified by <code>format</code> keyword) where the positions of the expected fields are given by <code>fields</code> keyword. Omitting <code>format</code> keyword would create an ascii stream. It is also possible to specify the binary format via <code>binary</code> keyword, in which case <code>format</code> is ignored.
 
-=== setting stream parameters with command-line arguments ===
+=== setting stream parameters with command-line options ===
 
 <code>comma</code> provides <code>comma.csv.add_options( parser, defaults={} )</code> which provides a simple mechanism to set stream parameters via command-line options. An example of use in code would be:
 
