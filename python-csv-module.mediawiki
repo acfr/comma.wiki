@@ -129,6 +129,45 @@ record_stream = comma.csv.stream( record_t, fields=fields, format=format )
 
 defines a binary stream of format <code>t,3d,t,s[10],2i,ui</code> (specified by <code>format</code> keyword) where the positions of the expected fields are given by <code>fields</code> keyword. Omitting <code>format</code> keyword would create an ascii stream. It is also possible to specify the binary format via <code>binary</code> keyword, in which case <code>format</code> is ignored.
 
+=== setting stream parameters with command-line arguments ===
+
+<code>comma</code> provides <code>comma.csv.add_options( parser, defaults={} )</code> which provides a simple mechanism to set stream parameters via command-line options. An example of use in code would be:
+
+```python
+import comma
+import argparse
+
+parser = argparse.ArgumentParser()
+comma.csv.add_options( parser )
+args = parser.parse_args()
+
+class stream:
+    def __init__( self, args ):
+        self.args = args
+        self.csv_options = dict( full_xpath=False,
+                                 flush=self.args.flush,
+                                 delimiter=self.args.delimiter,
+                                 precision=self.args.precision )
+```
+
+and on the command-line:
+
+```
+$ myprogram --delimiter :
+```
+
+<code>comma.csv.options()</code> adds options for:
+
+```
+  -f <names>, --fields <names>    field names of input stream
+  -b <format>, --binary <format>  format for binary stream (default: ascii)
+  -d <char>, --delimiter <char>   csv delimiter of ascii stream (default: ,)
+  --precision <precision>         floating point precision of ascii output (default: 12)
+  --flush, --unbuffered           flush stdout after each record (stream is unbuffered)
+```
+
+It also add help text for the options which is shown when calling <code><program name> -h</code>.
+
 == reading and writing data ==
 
 === reading ===
