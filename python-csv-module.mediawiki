@@ -59,8 +59,7 @@ A csv stream for the data of type <code>record_t</code> will have fields
 
 A 1d numpy array of the dtype defined by <code>record_t</code> can be defined by
 ```python
-size = 10
-records = record_t(size)
+records = record_t(size=10)
 ```
 where <code>size</code> is the number of records in the array (note that the fields of records are not assigned any particular values). When size is omitted, a 1d array with one record is created. Such an array can be converted to a tuple as follows
 ```python
