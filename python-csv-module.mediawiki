@@ -423,7 +423,9 @@ yields
 
 === local time zone ===
 
-Prior to numpy 1.11, time imported from the input stream is converted to the local time zone by default. For instance, feeding input stream
+This section is relevant to those using numpy version 1.10 or earlier. In numpy 1.11.0, the behaviour of datetime64 objects, which are used by comma csv module to represent timestamps, has been changed. They no longer carry time zone info and time is always interpreted as being in the UTC time zone.
+
+By default, time imported from the input stream is converted to the local time zone. For instance, feeding input stream
 
 ```
 20140101T000000
@@ -478,8 +480,6 @@ for r in s.iter( size=1 ):
 ```
 
 will yield the same output regardless of time zone.
-
-In numpy 1.11.0, datetime64 object no longer carries the time zone info and any time is interpreted as being in the UTC time zone.
 
 == performance ==
 
