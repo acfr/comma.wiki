@@ -423,7 +423,7 @@ yields
 
 === local time zone ===
 
-By default, the time imported from the input stream is converted to the local time zone. For instance, feeding input stream
+Prior to numpy 1.11, time imported from the input stream is converted to the local time zone by default. For instance, feeding input stream
 
 ```
 20140101T000000
@@ -478,6 +478,8 @@ for r in s.iter( size=1 ):
 ```
 
 will yield the same output regardless of time zone.
+
+In numpy 1.11.0, datetime64 object no longer carries the time zone info and any time is interpreted as being in the UTC time zone.
 
 == performance ==
 
