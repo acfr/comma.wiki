@@ -25,7 +25,7 @@ http://docs.scipy.org/doc/numpy/user/basics.rec.html
 
 http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html
 
-Alternatively, one can make use of <code>comma.csv.format.to_numpy</code> function to convert comma format string to numpy types:
+Alternatively, one can make use of <code>comma.csv.format.to_numpy</code> function to convert comma format string to numpy types (<code>comma.csv.format.from_numpy</code> does the opposite conversion):
 
 ```python
 import comma
