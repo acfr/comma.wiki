@@ -37,8 +37,8 @@ To use comma Python modules and applications, install python 2.7 and numpy 1.8.2
   sudo apt-get install python python-dev python-numpy
 and then set BUILD_PYTHON_PACKAGES to ON in ccmake.
 
-If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /usr/local/jenkins, then PYTHONPATH should be set like this:
-  export PYTHONPATH=/usr/local/jenkins/lib/python2.7/dist-packages
+If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /opt/acfr, then PYTHONPATH should be set like this:
+  export PYTHONPATH=/opt/acfr/lib/python2.7/dist-packages
 where lib/python2.7/dist-packages is a python specific relative path that depends on the python version and the OS. To find out what the relative path should be, run this command:
   python -c "import sys, distutils.sysconfig; print distutils.sysconfig.get_python_lib().lstrip(sys.prefix)" 
 
