@@ -8,13 +8,13 @@ Install additional comma dependencies if necessary:
 
   # if you plan to use zmq applications
   sudo apt-get install libzmq-dev
-  
+
   # if you plan to use python modules and applications
   sudo apt-get install python-dev python-numpy
-  
+
   # if you plan to use comma bash utilities with full-fledged comma-timeout-group
   sudo apt-get install libprocps4-dev
-  
+
   # if you plan to use comma-test-run with junit support
   sudo apt-get install recode
 
