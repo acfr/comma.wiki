@@ -26,7 +26,7 @@ Install comma:
   cmake . && make -j 4 && sudo make install
 
 == Boost ==
-The minimum required version of Boost is 1.53. If the provided version on your system is older (or if you wish to have the latest Boost), download Boost source code from see www.boost.org and follow the instructions, which will include something like:
+The minimum required version of Boost is 1.53. If the provided version on your system is older (or if you wish to have the latest Boost), download Boost source code from www.boost.org and follow the instructions, which will include something like:
   ./bootstrap.sh
   ./b2
   sudo ./b2 install
