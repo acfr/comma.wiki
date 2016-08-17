@@ -1,41 +1,54 @@
-Table of Contents
-=================
+= Ubuntu 14.04 and Debian 7.0 (Wheezy) =
 
-  * [building on linux](#building-on-linux)
-  * [building on other platforms](#building-on-other-platforms)
-    * [red pitaya](#red-pitaya)
-      * [getting compiler](#getting-compiler)
-      * [building boost](#building-boost)
-      * [building comma](#building-comma)
-      * [installing on the board](#installing-on-the-board)
+Install essential comma dependencies:
 
+  sudo apt-get install build-essential git cmake-curses-gui cmake perl python libboost-all-dev socat
 
-This guide has been tested on Ubuntu 13.04, but should work on later versions of ubuntu as well as debian
+Install additional comma dependencies if necessary:
 
-# building on linux
+  # if you plan to use zmq applications
+  sudo apt-get install libzmq-dev
+  
+  # if you plan to use python modules and applications
+  sudo apt-get install python-dev python-numpy
+  
+  # if you plan to use comma bash utilities with full-fledged comma-timeout-group
+  sudo apt-get install libprocps4-dev
+  
+  # if you plan to use comma-test-run with junit support
+  sudo apt-get install recode
 
-* apt-get install build-essential perl python python-dev git libbz2-dev cmake-curses-gui cmake libzmq-dev socat
+Install comma:
+  cd ~/src/
+  git clone https://github.com/acfr/comma.git
+  cd ~/build/comma
+  ccmake ~/src/comma
+  cmake . && make -j 4 && sudo make install
 
-To use the Python libraries, you will also need to install:
-* Debian/Ubuntu:
-    * apt-get install python-numpy 
-* RHEL7/Centos/etc:
-    * yum install python-devel numpy
+== Boost ==
+The minimum required version of Boost is 1.53. If the provided version on your system is older (or if you wish to have the latest Boost), download Boost source code from see www.boost.org and follow the instructions, which will include something like:
+  ./bootstrap.sh
+  ./b2
+  sudo ./b2 install
 
-* Install Boost 1.52 (1.53 does not work with snark due to a bug in qmake, will be fixed)
-    * Download, extract, ./bootstrap.sh
-    * ./b2
-    * sudo ./b2 install
+== Python ==
 
-* Install Comma
-    * cd ~/src/
-    * git clone https://github.com/acfr/comma.git
-    * ccmake ~/src/comma
-    * cmake . && make -j 4 && sudo make install
+To use comma Python modules and applications, install python 2.7 and numpy 1.8.2 (or later):
+  sudo apt-get install python python-dev python-numpy
+and then set BUILD_PYTHON_PACKAGES to ON in ccmake.
 
-# building on other platforms
-## red pitaya
-### getting compiler
+If PYTHON_PACKAGE_INSTALL_PREFIX is set to a non-standard location, e.g. /usr/local/jenkins, then PYTHONPATH should be set like this:
+  export PYTHONPATH=/usr/local/jenkins/lib/python2.7/dist-packages
+where lib/python2.7/dist-packages is a python specific relative path that depends on the python version and the OS. To find out what the relative path should be, run this command:
+  python -c "import sys, distutils.sysconfig; print distutils.sysconfig.get_python_lib().lstrip(sys.prefix)" 
+
+= Building on other platforms =
+== Redhat/CentOS==
+To enable Python modules:
+  yum install python-devel numpy
+
+== Red Pitaya ==
+=== Getting compiler ===
 On Ubuntu, install arm compiler with gnueabihf:
 
     sudo apt-get install gcc-arm-linux-gnueabihf
@@ -43,7 +56,7 @@ On Ubuntu, install arm compiler with gnueabihf:
 
 For Debian, see installation instructions here: [https://wiki.debian.org/CrossToolchains#In_jessie_.28Debian_8.29](https://wiki.debian.org/CrossToolchains#In_jessie_.28Debian_8.29)
 
-### building boost
+=== Building boost ===
 Download and extract boost library from boost.org e.g to ~/Downloads/boost_1_57_0; and run build it as below (if any module doesn't build you can use --without-<module> to turn it off)
 
 Setup build config to use the arm compiler
@@ -67,7 +80,7 @@ build boost, this step can take some time
     cd ~/Downloads/boost_1_57_0/
     b2 stage --build-dir=$HOME/build/arm toolset=gcc-arm --stagedir=/stage/arm/ --without-python --without-thread --without-coroutine --without-context --without-iostreams
 
-### building comma
+=== Building comma ===
 Cross compiling comma is similar to normal build but with enabling option USER_ARM_TOOLCHAIN from command line the first time you run ccmake (after that you can run ccmake .)
 
     mkdir ~/build/arm/comma
@@ -85,7 +98,7 @@ Stage comma (if required for building comma-dependent applications)
     make
     cp lib/* /stage/arm/lib
 
-#### installing on the board
+=== Installing on the board ===
 Enable writing on the disk
 
     ssh root@192.168.1.100 rw
