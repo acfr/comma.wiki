@@ -10,7 +10,9 @@ Located in the `util` sub-directory of the source tree.
 Parsing the process tree is implemented through functions from the `procps` (also called as `procps-ng`) library. If the library is present during compilation time of `comma-timeout-group`, the support is enabled. If the library is not found, `comma-timeout-group` still compiles but the new functionality is not available. In this mode, the application behaves the same way as the standard `timeout (1)` utility.
 
 To run an application and wait for all processes in its group, invoke `comma-timeout-group` with the following syntax:
+
     comma-timeout-group --wait-for-process-group=10 --enforce-group 60 application arg1 arg2
+
 Here `application` is the name of your application, 60 is the timeout for the application to run, and 10 is the timeout to wait for all the processes in the group to finish. In the example above, `comma-timeout-group` will start the application and wait for 60 seconds. If the application has not exited by that time, `comma-timeout-group` would send the application and all other processes in its group a signal (the signal to use is controlled by `-s,--signal` option, if need be) and waits for another 10 seconds parsing the process tree and looking for any members of the process group. Finally, if any processes still remain in the group, they are sent a `KILL` signal (signal 9) to terminate unconditionally.
 
 The `--enforce-group` option above ensures that `comma-timeout-group` is built with `procps` support. If utility is compiled without this library, and is invoked with new-style option `--wait-for-process-group` it will exit in error when `--enforce-group` is given.
