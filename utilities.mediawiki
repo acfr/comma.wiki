@@ -2,12 +2,16 @@
 Located in the <tt>util</tt> sub-directory of the source tree.
 
 === Running tests ===
-<tt>comma-test-run</tt>, <tt>comma-test-match</tt> and peers. See the [[/acfr/comma/wiki/tutorials:-comma-test-run|tutorial]] and [[shell scripts#Automating_test_suites|automating test suites]].
+<tt>comma-test-run</tt>, <tt>comma-test-match</tt> and peers. See the [[tutorials:-comma-test-run|tutorial]] and [[shell scripts#Automating_test_suites|automating test suites]].
 
 === Run commands with time limit ===
 <tt>comma-timeout-group</tt> is a drop-in replacement for the standard <tt>timeout (1)</tt> utility from <b>coreutils</b>. Similar to the predecessor, <tt>comma-timeout-group</tt> takes a command to run and runs it as a child process in a separate process group. If a timeout limit is reached, the child process and its group are killed. The new implementation is fully backward compatible but provides extra functionality: it can wait not only for the main child process to exit but also for all the processes in the child group. This is implemented by parsing the process tree periodically to see if <tt>comma-timeout-group</tt> itself is the only extant member of the group. The extra functionality is useful to safeguard potentially broken applications that do not wait for all their children internally. The most typical of such applications is <tt>bash</tt> itself. In <tt>bash</tt> versions of 4.3 series, processes running as part of a signal handler may be executed after the main script has finished.
 
-Parsing the process tree is implemented through functions from the <b>procps</b> (also called as <b>procps-ng</b>) library. If the library is present during compilation time of <tt>comma-timeout-group</tt>, the support is enabled. If the library is not found, <tt>comma-timeout-group</tt> still compiles but the new functionality is not available. In this mode, the application behaves the same way as the standard <tt>timeout (1)</tt> utility. You can check if your version of <tt>comma-timeout-group</tt> is build with group-waiting capabilities by running the command <tt>comma-timeout-group --can-wait-for-process-group</tt>; the exit status of 0 (success) indicates support for group-waiting, while exit status of 1 (failure) shows the fallback implementation.
+Parsing the process tree is implemented through functions from the <b>procps</b> (also called as <b>procps-ng</b>) library. If the library is present during compilation time of <tt>comma-timeout-group</tt>, the support is enabled. If the library is not found, <tt>comma-timeout-group</tt> still compiles but the new functionality is not available. In this mode, the application behaves the same way as the standard <tt>timeout (1)</tt> utility. You can check if your version of <tt>comma-timeout-group</tt> is build with group-waiting capabilities by running the command
+
+    comma-timeout-group --can-wait-for-process-group
+
+The exit status of 0 (success) indicates support for group-waiting, while exit status of 1 (failure) shows the fallback implementation.
 
 To run an application and wait for all processes in its group, invoke <tt>comma-timeout-group</tt> with the following syntax:
 
