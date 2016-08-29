@@ -37,7 +37,7 @@ The output is produces every few-seconds (internal default of ''top'' is used; c
  $ comma-top --output-fields
  timestamp,cpu/user,cpu/system,cpu/total,memory/ram,memory/shared,memory/swap
 
-Memory usage is reported in kB, CPU load in percentages of the total (over all available cores) load. Shared memory usage is the only quantity not take from ''top'' (1) output. Instead, it is extracted from ''df'' output for the shared memory partition.
+Memory usage is reported in kB, CPU load in percentages of the total (over all available cores) load. Shared memory usage is the only quantity not taken from ''top'' (1) output. Instead, it is extracted from ''df'' output for the shared memory partition.
 
 == Automating test suites ==
 
