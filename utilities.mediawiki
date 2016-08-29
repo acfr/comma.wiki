@@ -1,3 +1,5 @@
+__TOC__
+
 == general-purpose utilities ==
 Located in the <tt>util</tt> sub-directory of the source tree.
 
