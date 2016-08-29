@@ -22,7 +22,7 @@ The line above will create variables <code>options_help</code>, <code>options_co
 == Measuring run-time ==
 
 Wrap the call to your function as <code>comma_progress_named <file> <name> <command> <args></code>. Here
-''file'' is the file where timestamps are written before and after executing user-provided ''command'' with ''args''. The argument ''name'' is an arbitrary name of user's choice that will be put in the file to distinguish this entry from other time measurements stored in the same file. Finally, at the end of the run, invoke <code>cat ''file'' | comma-progress --elapsed</code> to obtain the summary. Statistics is stored in CSV format. Use <code>comma-stats</code> to convert path-value summary statistics accumulated by <code>comma_progress_named</code> calls to CSV format and optionally produce its plots in PDF.
+''file'' is the file where timestamps are written before and after executing user-provided ''command'' with ''args''. The argument ''name'' is an arbitrary name of user's choice that will be put in the file to distinguish this entry from other time measurements stored in the same file. Finally, at the end of the run, invoke <code>cat 'file' | comma-progress --elapsed</code> to obtain the summary. Statistics is stored in CSV format. Use <code>comma-stats</code> to convert path-value summary statistics accumulated by <code>comma_progress_named</code> calls to CSV format and optionally produce its plots in PDF.
 
 == Measuring system load ==
 
