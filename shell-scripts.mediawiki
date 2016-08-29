@@ -245,4 +245,4 @@ This command checks if sufficient resources are still available to satisfy the r
      continue # will try to acquire resources again
    fi
  done # and of the resource-waiting loop
-Note that the request is considered to exceed the limits only if one of the limits is exceeded, e.g., we ask for more CPUs than are available in total, even if we ask for little (or no) memory. In this case, the scripts optimistically allow resource acquisition hoping that users know what they are doing.
+Note that the request is considered to exceed the limits whenever one of the limits is exceeded, e.g., we ask for more CPUs than are available in total, even if we ask for little (or no) memory. In this case, the scripts optimistically allow resource acquisition hoping that users know what they are doing.
