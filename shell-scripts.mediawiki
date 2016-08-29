@@ -201,7 +201,7 @@ Resource coordination involves the use of four files:
 : This file describes the intended resource usage by the user. An instance is created for each new request for resource acquisition. This file can be overwritten by the resource-management utilities as described below. It is critical to use the same file (name) when acquiring and releasing the resources so that the counters are incremented and decremented by the same values.
 * the ''resource lock'' file; as the resources can be requested and releases from multiple user processes running in parallel independently on each other, it is important to provide synchronization between parallel accesses to the resource counter file. The script <code>comma_sync</code> provides a convenience function <code>comma_locked</code> that allows access serialization through <code>flock</code> (1) mechanism. The usage is like:
  comma_locked resource-lock-file comma_acquire_resources <arguments>
-: Here ''resource-lock-file'' is an arbitrary file provided by the user. The file will be overwritten on access (it stays empty, the file contents is never used). The use of <code>comma_locked</code> is not mandatory and the user may provide her own implementation for serializing all access to the resource counter file.
+: Here ''resource-lock-file'' is an arbitrary file provided by the user. The file will be overwritten on access (it stays empty, the file contents is never used). The use of <code>comma_locked</code> is not mandatory and the user may provide her own implementation for serializing all accesses to the resource counter file.
 
 === Resource management ===
 
