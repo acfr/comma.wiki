@@ -221,7 +221,7 @@ Coordinated resource usage shall implement the following pattern:
 
 ==== Run the resource users ====
 
-Each user is an independent process that has some unique id, whic can be a process ID, or just a counter, such as worker number; ids are assumed to be integers; below the variable <code>$id</code> is used as the unique user id. All the users must use the same resource limits and counter files, and the same lock file (if <code>comma_locked</code> is used).
+Each user is an independent process that has some unique id, which can be a process ID, or just a counter, such as worker number; ids are assumed to be integers; below the variable <code>$id</code> is used as the unique user id. All the users must use the same resource limits and counter files, and the same lock file (if <code>comma_locked</code> is used).
 
 ==== Coordinate resource usage ====
 
