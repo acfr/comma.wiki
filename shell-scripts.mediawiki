@@ -238,7 +238,7 @@ This command checks if sufficient resources are still available to satisfy the r
      comma_locked lock comma_release_resources request.json counter.json $id
      break # all done, may go to the next task out of the resource-waiting loop
    fi
-* If anyone is already waiting for resources, the <code>acquire_resources</code> call above returns 1 (failure). The user id is appended to the waiting queue. The command output the word ''wait'' to standard output (therefore, the <code>outcome</code> variable above would have the value ''wait''.
+* If anyone is already waiting for resources, the <code>acquire_resources</code> call above returns 1 (failure). The user id is appended to the waiting queue. The command outputs the word ''wait'' to standard output (therefore, the <code>outcome</code> variable above would have the value ''wait''.
 * It is assumed that the user is well behaved and would wait:
    if [[ "$outcome" == "wait" ]] ; then
      sleep some_time
