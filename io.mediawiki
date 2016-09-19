@@ -4,6 +4,7 @@
 * '''io-line''': a line based stream tool to make reading lines from pipes non-destructive
 * '''io-ls''': a quick parser for /proc/net/tcp; much faster than lsof, which may be very slow; linux only
 * '''io-publish''': publish an input stream to multiple streams: tcp, pipes, files, etc
+* '''io-repeat''': periodically repeat the last input record after a given timeout
 * '''io-tee''': fork data stream from stdin to an arbitrary pipeline with the deterministic termination
 * '''udp-client''': a trivial udp receiver, since netcat and socat don't seem to handle udp very well; deprecated, use '''io-cat'''
 * '''zero-cat''': a simple wrapper for a few widely used zmq stream patterns
