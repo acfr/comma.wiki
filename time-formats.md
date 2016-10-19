@@ -1,12 +1,18 @@
 # formats
 
 **ascii**: ISO-8601 format: YYYYMMDD_T_hhmmss[.ffffff]  
-**binary**: number of microseconds since epoch (19700101T000000.000000)
+**binary**: 64-bit integer; number of microseconds since epoch (19700101T000000.000000)
 
-**special values**
-* infinite time: "+infinity", int64::max()  
-* negative infinite time: "-infinity", int64::min() + 1  
-* invalid time: "not-a-date-time", int64::min()  
+## special values
+* infinite time
+ * ascii: "+infinity"
+ * binary: int64::max()  
+* negative infinite time
+ * ascii: "-infinity"
+ * binary: int64::min() + 1  
+* invalid time
+ * ascii: "not-a-date-time"
+ * binary: int64::min()  
 
 # ranges
 
