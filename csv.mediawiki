@@ -191,8 +191,9 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-time-delay''': add given time delay to a timestamp
 * '''csv-time-join''': same as csv-join, but joins by monotonous timestamp column and thus works on streams
 * '''csv-time-stamp''': add system time as a timestamp column
-* '''csv-time''': convert between a few time formats
+* '''csv-time''': convert between a few time formats; see [https://github.com/acfr/comma/wiki/time_formats time formats] for details and limits
 * '''csv-update''': take two files or streams, output values of the first stream updated with values from the second; reminiscent of sql update; see '''csv-update --help''' for more
 * '''csv-to-bin''': take ascii csv, output binary in given format
 <font color=red>todo: brush up the csv operations for completeness</font>
-== utilities tutorials == [link](https://github.com/acfr/comma/wiki/csv-tutorials)
+== utilities tutorials == 
+[https://github.com/acfr/comma/wiki/csv-tutorials tutorials]
