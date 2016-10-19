@@ -40,5 +40,13 @@ Use **csv-time-delay** for these operations.
 
 ## examples
 
-check if a time is within an interval - use +/- infinity to specify an open interval:  
-    echo 20160101T000000,+infinity | csv-select --fields=f,t "f;less=20161019T160000" "t;greater=20161019T160000"
+find times which are within a time interval:
+
+    $ echo 20160101T000000 | csv-select --fields=t "t;greater=-infinity" "t;less=20170101T000000"
+    20160101T000000
+
+find time intervals which include a query time (use +/- infinity to specify an open interval):
+
+    $ echo 20160101T000000,+infinity | csv-select --fields=f,t "f;less=20161019T160000" "t;greater=20161019T160000"
+    20160101T000000,+infinity
+
