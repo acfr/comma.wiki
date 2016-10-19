@@ -1,7 +1,10 @@
 ## formats
 
+comma uses **boost::posix_time::ptime** (in c++) and **numpy.datetime64** (in python) to represent times.  
+Both these formats represent time as a 64-bit integer of microseconds since epoch (19700101T000000.000000)
+
 **ascii**: ISO-8601 format; YYYYMMDD_T_hhmmss[.ffffff]  
-**binary**: 64-bit integer; number of microseconds since epoch (19700101T000000.000000)
+**binary**: 64-bit integer; number of microseconds since epoch
 
 ### special values
 * infinite time
@@ -12,7 +15,9 @@
  * binary: int64::min() + 1  
 * invalid time
  * ascii: "not-a-date-time"
- * binary: int64::min()  
+ * binary: int64::min()
+
+These binary representations were chosen so that not-a-date-time matches numpy.datetime64('NaT').
 
 ## ranges
 
@@ -21,5 +26,11 @@
 
 ## limitations
 
-Python applications such as **csv-eval** do not support arithmetic operations (e.g. time-shifting) on infinite times.  
+### parsing times in c++ applications
+When parsing from iso time, boost requires that the year be in the range 1400..9999. Empty or invalid time strings are parsed as not-a-date-time.  
+When reading from binary, boost internally casts to an int32 to represent seconds since epoch. Because of this times after 20380119T031408 cannot be represented; instead they will overflow.
+
+### infinite times in python applications
+python's numpy.datetime64 does not have a representation for -infinity or +infinity, so comma maps these to the earliest and latest times representable in a datetime64.
+python applications such as **csv-eval** can perform comparisons on these times but do not support arithmetic operations (e.g. time-shifting) on infinite times.  
 Use **csv-time-delay** for these operations.
