@@ -3,8 +3,11 @@
 comma uses **boost::posix_time::ptime** (in c++) and **numpy.datetime64** (in python) to represent times.  
 Both these formats represent time as a 64-bit integer of microseconds since epoch (19700101T000000.000000)
 
-**ascii**: ISO-8601 format; YYYYMMDD_T_hhmmss[.ffffff]  
-**binary**: 64-bit integer; number of microseconds since epoch
+all comma applications read and write times in the following formats:
+* **ascii**: ISO-8601 format; YYYYMMDD_T_hhmmss[.ffffff]  
+* **binary**: 64-bit integer; number of microseconds since epoch
+
+use **csv-time** to convert ISO-8601 to another time format.
 
 ### special values
 * infinite time
