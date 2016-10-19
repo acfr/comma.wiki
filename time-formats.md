@@ -1,6 +1,6 @@
 ## formats
 
-**ascii**: ISO-8601 format: YYYYMMDD_T_hhmmss[.ffffff]  
+**ascii**: ISO-8601 format; YYYYMMDD_T_hhmmss[.ffffff]  
 **binary**: 64-bit integer; number of microseconds since epoch (19700101T000000.000000)
 
 ### special values
