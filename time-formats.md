@@ -37,3 +37,6 @@ When reading from binary, boost internally casts to an int32 to represent second
 python's numpy.datetime64 does not have a representation for -infinity or +infinity, so comma maps these to the earliest and latest times representable in a datetime64.
 python applications such as **csv-eval** can perform comparisons on these times but do not support arithmetic operations (e.g. time-shifting) on infinite times.  
 Use **csv-time-delay** for these operations.
+
+## examples
+
