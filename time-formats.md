@@ -40,3 +40,5 @@ Use **csv-time-delay** for these operations.
 
 ## examples
 
+check if a time is within an interval - use +/- infinity to specify an open interval:
+    echo 20160101T000000,+infinity | csv-select --fields=f,t "f;less=20161019T160000" "t;greater=20161019T160000"
