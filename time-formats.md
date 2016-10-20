@@ -11,16 +11,23 @@ use **csv-time** to convert ISO-8601 to another time format.
 
 ### special values
 * infinite time
- * ascii: "+infinity"
- * binary: int64::max()  
+ * comma ascii: "+infinity"
+ * comma binary: int64::max()  
+ * in boost: int64::max() - 1
+ * in python: not implemented
 * negative infinite time
- * ascii: "-infinity"
- * binary: int64::min() + 1  
+ * comma ascii: "-infinity"
+ * comma binary: int64::min() + 1  
+ * in boost: int64::min()
+ * in python: not implemented
 * invalid time
- * ascii: "not-a-date-time"
- * binary: int64::min()
+ * comma ascii: "not-a-date-time"
+ * comma binary: int64::min()
+ * in python: int64::min()
+ * in boost: int64::max()
 
-These binary representations were chosen so that not-a-date-time matches numpy.datetime64('NaT').
+
+These binary representations were chosen so that not-a-date-time matches numpy.datetime64('NaT') in python.
 
 ## ranges
 
