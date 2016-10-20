@@ -57,3 +57,7 @@ find time intervals which include a query time (use +/- infinity to specify an o
     $ echo 20160101T000000,+infinity | csv-select --fields=f,t "f;less=20161019T160000" "t;greater=20161019T160000"
     20160101T000000,+infinity
 
+shift a time interval by one day:
+
+    $ echo 20150101T000000,20150102T000000 | csv-time-delay --fields=from, 86400 | csv-time-delay --fields=,to 86400
+    20150102T000000,20150103T000000
