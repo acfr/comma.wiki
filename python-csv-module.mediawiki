@@ -483,4 +483,4 @@ will yield the same output regardless of time zone.
 
 == performance ==
 
-Python utilities using <code>comma.csv.stream</code> are generally 15 times slower than the equivalent c++ utilities (both binary and ascii), provided that a large enough size is used when reading (the default size is usually sufficient). A moderate degradation in performance (a factor of a few) may be expected if size=1 is used.
+Python utilities using <code>comma.csv.stream</code> are comparable or a few times slower than the equivalent c++ utilities for binary streams, provided that a large enough size is used (the default size is usually sufficient). For ascii streams, the performance of <code>comma.csv.stream</code> is quite poor, so it is only feasible for small files. A further degradation in performance (a factor of a few) may be expected if size=1 is used.
