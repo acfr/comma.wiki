@@ -84,7 +84,9 @@ Setup build and stage directories. stage directory should match the one in arm.t
 build boost, this step can take some time
 
     cd ~/Downloads/boost_1_57_0/
-    b2 stage --build-dir=$HOME/build/arm toolset=gcc-arm --stagedir=/stage/arm/ --without-python --without-thread --without-coroutine --without-context --without-iostreams
+    b2 stage --build-dir=$HOME/build/arm toolset=gcc-arm --stagedir=/stage/arm/ --without-python --without-thread --without-coroutine --without-context --without-iostreams --without-coroutine2 -j6
+    mkdir /stage/arm/include
+    cp -r boost /stage/arm/include
 
 === Building comma ===
 Cross compiling comma is similar to normal build but with enabling option USER_ARM_TOOLCHAIN from command line the first time you run ccmake (after that you can run ccmake .)
