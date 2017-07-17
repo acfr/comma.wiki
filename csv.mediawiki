@@ -182,6 +182,7 @@ Play back ascii csv data with the timestamp in the 3rd field, where the fields a
 * '''csv-play''': play back by time field one or more inputs
 * '''csv-quote''': take csv string, quote/unquote anything that is not a number (useful for scripting)
 * '''csv-repeat''': periodically repeat the last input record after a given timeout
+* '''csv-reshape''': perform reshaping operation on input data e.g. concatenate 
 * '''csv-select''': output only rows that match given constraints
 * '''csv-size''': take binary format, output record size (e.g. csv-size t,d,ui will output 20)
 * '''csv-sort''': sort csv files by one or more fields
