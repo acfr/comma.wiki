@@ -21,6 +21,15 @@ Install additional comma dependencies if necessary:
   # if you plan to use comma-test-run with junit support
   sudo apt-get install recode
 
+If you want to use RabbitMQ utilities:
+
+  # install rabbitmq-server
+  sudo apt-get install rabbitmq-server
+  # check service is installed and running
+  service rabbitmq-server status
+  # for python clients
+  sudo pip install pika
+
 Install comma:
   cd ~/src/
   git clone https://github.com/acfr/comma.git
