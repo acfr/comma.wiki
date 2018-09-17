@@ -2,7 +2,7 @@
 
 Install essential comma dependencies:
 
-  sudo apt-get install build-essential git cmake-curses-gui cmake perl python libboost-all-dev socat
+  sudo apt-get install build-essential git cmake-curses-gui cmake perl python libboost-all-dev socat gawk
 
 Install additional comma dependencies if necessary:
 
