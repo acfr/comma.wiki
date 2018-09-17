@@ -1,4 +1,4 @@
-= Ubuntu 14.04, 16.04, and Debian 7.0 (Wheezy) =
+= Ubuntu 14.04, 16.04, 18.04, and Debian 7.0 (Wheezy) =
 
 Install essential comma dependencies:
 
